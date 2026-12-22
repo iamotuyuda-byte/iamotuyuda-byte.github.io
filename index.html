@@ -754,19 +754,33 @@
       }
     }
 
+    /* Ripple only on a click / tap: press and release in (about) the same
+       spot. Sliding to scroll or dragging never spawns one. */
+    var presses = {};
+    var TAP_SLOP = 12; /* px of movement still counted as a tap */
+
     window.addEventListener("pointerdown", function(ev) {
+      presses[ev.pointerId] = { x: ev.clientX, y: ev.clientY, moved: false };
+    }, { passive: true });
+
+    window.addEventListener("pointermove", function(ev) {
+      var press = presses[ev.pointerId];
+      if (!press || press.moved) return;
+      var dx = ev.clientX - press.x, dy = ev.clientY - press.y;
+      if (dx * dx + dy * dy > TAP_SLOP * TAP_SLOP) press.moved = true;
+    }, { passive: true });
+
+    window.addEventListener("pointerup", function(ev) {
+      var press = presses[ev.pointerId];
+      delete presses[ev.pointerId];
+      if (!press || press.moved) return;
+      var dx = ev.clientX - press.x, dy = ev.clientY - press.y;
+      if (dx * dx + dy * dy > TAP_SLOP * TAP_SLOP) return;
       spawnRipple(ev.clientX, ev.clientY, 1);
     }, { passive: true });
 
-    /* Dragging a finger / mouse trails smaller ripples behind it */
-    var lastTrail = 0, lastTrailX = -999, lastTrailY = -999;
-    window.addEventListener("pointermove", function(ev) {
-      if (!ev.buttons) return;
-      var now = performance.now();
-      var dx = ev.clientX - lastTrailX, dy = ev.clientY - lastTrailY;
-      if (now - lastTrail < 110 || dx * dx + dy * dy < 34 * 34) return;
-      lastTrail = now; lastTrailX = ev.clientX; lastTrailY = ev.clientY;
-      spawnRipple(ev.clientX, ev.clientY, 0.55);
+    window.addEventListener("pointercancel", function(ev) {
+      delete presses[ev.pointerId];
     }, { passive: true });
   }
 })();
