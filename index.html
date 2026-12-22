@@ -259,6 +259,8 @@
   .copy-msg{font-size:13px;font-weight:700;color:var(--accent-deep);opacity:0;transition:opacity .25s}
   .copy-msg.show{opacity:1}
 
+  #links{padding-top:76px}
+  @media (max-width:640px){#links{padding-top:60px}}
   .link-list{border-top:1.5px solid var(--accent-deep)}
   .link-row{display:flex;align-items:center;gap:22px;padding:26px 6px;border-bottom:1px solid var(--line)}
   .link-mark{width:34px;height:34px;border-radius:50%;background:var(--accent);flex:none;position:relative}
@@ -298,10 +300,10 @@
       </span>
     </a>
     <nav class="main" aria-label="メインナビゲーション">
-      <a href="#works" class="keep">作品</a>
+      <a href="#links" class="keep">リンク</a>
+      <a href="#works">作品</a>
       <a href="#about">プロフィール</a>
       <a href="#commission">ご依頼</a>
-      <a href="#links">リンク</a>
       <a href="#contact" class="cta">お問い合わせ</a>
     </nav>
   </div>
@@ -353,11 +355,35 @@
     </div>
   </div>
 
-  <section id="works">
+  <section id="links">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
           <span class="sec-no">01</span>
+          <h2>リンク</h2>
+          <span class="sec-en latin">Links</span>
+        </div>
+        <p class="sec-note">SNSアカウントへのリンクは、準備が整い次第こちらに掲載します。</p>
+      </div>
+
+      <div class="link-list reveal">
+        <div class="link-row">
+          <span class="link-mark" aria-hidden="true"></span>
+          <div>
+            <h3>うのおつゆ</h3>
+            <p>SNSアカウント。作品の公開とお知らせはこちら。</p>
+          </div>
+          <span class="link-state">準備中</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-title">
+          <span class="sec-no">02</span>
           <h2>作品</h2>
           <span class="sec-sub">ポートフォリオ</span>
           <span class="sec-en latin">Works / Portfolio</span>
@@ -397,7 +423,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
-          <span class="sec-no">02</span>
+          <span class="sec-no">03</span>
           <h2>プロフィール</h2>
           <span class="sec-en latin">About</span>
         </div>
@@ -436,7 +462,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
-          <span class="sec-no">03</span>
+          <span class="sec-no">04</span>
           <h2>ご依頼</h2>
           <span class="sec-en latin">Commission</span>
         </div>
@@ -478,7 +504,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
-          <span class="sec-no">04</span>
+          <span class="sec-no">05</span>
           <h2>お問い合わせ</h2>
           <span class="sec-en latin">Contact</span>
         </div>
@@ -539,30 +565,6 @@
     </div>
   </section>
 
-  <section id="links">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-title">
-          <span class="sec-no">05</span>
-          <h2>リンク</h2>
-          <span class="sec-en latin">Links</span>
-        </div>
-        <p class="sec-note">SNSアカウントへのリンクは、準備が整い次第こちらに掲載します。</p>
-      </div>
-
-      <div class="link-list reveal">
-        <div class="link-row">
-          <span class="link-mark" aria-hidden="true"></span>
-          <div>
-            <h3>うのおつゆ</h3>
-            <p>SNSアカウント。作品の公開とお知らせはこちら。</p>
-          </div>
-          <span class="link-state">準備中</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer>
@@ -573,6 +575,7 @@
         <p class="footer-sub latin">Uno Otsuyu — Illustrator</p>
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="#links">リンク</a>
         <a href="#works">作品</a>
         <a href="#about">プロフィール</a>
         <a href="#commission">ご依頼</a>
