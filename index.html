@@ -272,6 +272,11 @@
   .footer-nav a:hover{background:rgba(255,255,255,.14)}
   .footer-legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.8}
 
+  #ripple-canvas{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:60;
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .hv-ring,.marquee-track,.hero-status i{animation:none}
@@ -281,6 +286,8 @@
 </style>
 </head>
 <body>
+
+<canvas id="ripple-canvas" aria-hidden="true"></canvas>
 
 <header id="site-header">
   <div class="header-in">
@@ -646,6 +653,122 @@
     link.click();
     link.remove();
   });
+
+  /* Tap / click water ripple */
+  var rippleCanvas = document.getElementById("ripple-canvas");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (rippleCanvas && !reduceMotion.matches) {
+    var rctx = rippleCanvas.getContext("2d");
+    var ripples = [];
+    var rippleRunning = false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function sizeRippleCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      rippleCanvas.width = Math.round(window.innerWidth * dpr);
+      rippleCanvas.height = Math.round(window.innerHeight * dpr);
+    }
+    sizeRippleCanvas();
+    window.addEventListener("resize", sizeRippleCanvas, { passive: true });
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function drawRipples(now) {
+      rctx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
+      var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var base = dark ? "143,176,201" : "95,127,154";
+      var highlight = dark ? "232,239,245" : "255,255,255";
+
+      ripples = ripples.filter(function(r) { return now - r.start < 1700; });
+
+      ripples.forEach(function(r) {
+        var elapsed = now - r.start;
+
+        /* Soft pool of light where the drop lands */
+        var poolP = Math.min(elapsed / 900, 1);
+        if (poolP < 1) {
+          var poolR = easeOutCubic(poolP) * r.maxR * 0.72 * dpr;
+          var grad = rctx.createRadialGradient(r.x * dpr, r.y * dpr, 0, r.x * dpr, r.y * dpr, Math.max(poolR, 1));
+          grad.addColorStop(0, "rgba(" + base + "," + (0.13 * (1 - poolP) * r.strength) + ")");
+          grad.addColorStop(1, "rgba(" + base + ",0)");
+          rctx.fillStyle = grad;
+          rctx.beginPath();
+          rctx.arc(r.x * dpr, r.y * dpr, Math.max(poolR, 1), 0, Math.PI * 2);
+          rctx.fill();
+        }
+
+        /* Concentric rings, each trailing the one before it */
+        for (var i = 0; i < 4; i++) {
+          var p = (elapsed - i * 150) / 1350;
+          if (p <= 0 || p >= 1) continue;
+          var radius = easeOutCubic(p) * r.maxR * (1 - i * 0.07) * dpr;
+          var alpha = Math.pow(1 - p, 1.6) * (0.55 - i * 0.1) * r.strength;
+          if (alpha <= 0.003) continue;
+
+          rctx.beginPath();
+          rctx.arc(r.x * dpr, r.y * dpr, radius, 0, Math.PI * 2);
+          rctx.strokeStyle = "rgba(" + base + "," + alpha + ")";
+          rctx.lineWidth = (2.4 * (1 - p) + 0.6) * dpr;
+          rctx.stroke();
+
+          /* Thin bright edge just inside the main ring, like light on water */
+          if (radius > 6 * dpr) {
+            rctx.beginPath();
+            rctx.arc(r.x * dpr, r.y * dpr, radius - 3.5 * dpr, 0, Math.PI * 2);
+            rctx.strokeStyle = "rgba(" + highlight + "," + (alpha * 0.55) + ")";
+            rctx.lineWidth = 1 * dpr;
+            rctx.stroke();
+          }
+        }
+
+        /* The droplet itself, briefly */
+        if (elapsed < 320) {
+          var dropP = elapsed / 320;
+          rctx.beginPath();
+          rctx.arc(r.x * dpr, r.y * dpr, (2 + dropP * 5) * dpr, 0, Math.PI * 2);
+          rctx.fillStyle = "rgba(" + base + "," + (0.5 * (1 - dropP) * r.strength) + ")";
+          rctx.fill();
+        }
+      });
+
+      if (ripples.length) {
+        window.requestAnimationFrame(drawRipples);
+      } else {
+        rippleRunning = false;
+        rctx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
+      }
+    }
+
+    function spawnRipple(x, y, strength) {
+      ripples.push({
+        x: x,
+        y: y,
+        start: performance.now(),
+        maxR: (150 + Math.random() * 70) * strength,
+        strength: strength
+      });
+      if (ripples.length > 24) ripples.splice(0, ripples.length - 24);
+      if (!rippleRunning) {
+        rippleRunning = true;
+        window.requestAnimationFrame(drawRipples);
+      }
+    }
+
+    window.addEventListener("pointerdown", function(ev) {
+      spawnRipple(ev.clientX, ev.clientY, 1);
+    }, { passive: true });
+
+    /* Dragging a finger / mouse trails smaller ripples behind it */
+    var lastTrail = 0, lastTrailX = -999, lastTrailY = -999;
+    window.addEventListener("pointermove", function(ev) {
+      if (!ev.buttons) return;
+      var now = performance.now();
+      var dx = ev.clientX - lastTrailX, dy = ev.clientY - lastTrailY;
+      if (now - lastTrail < 110 || dx * dx + dy * dy < 34 * 34) return;
+      lastTrail = now; lastTrailX = ev.clientX; lastTrailY = ev.clientY;
+      spawnRipple(ev.clientX, ev.clientY, 0.55);
+    }, { passive: true });
+  }
 })();
 </script>
 </body>
