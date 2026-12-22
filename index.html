@@ -251,13 +251,7 @@
   .radio-card input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin:0}
   .radio-card:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
   .form-submit{width:100%;justify-content:center}
-  .output{margin-top:22px;display:none}
-  .output.show{display:block}
-  .output label{display:block;font-size:12px;font-weight:900;letter-spacing:.16em;margin-bottom:9px}
-  .output textarea{width:100%;border:1.5px dashed var(--ink-3);border-radius:12px;background:var(--paper-2);color:var(--ink);padding:14px 16px;font:inherit;font-size:13.5px;line-height:1.8;resize:vertical}
-  .copy-row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
-  .copy-msg{font-size:13px;font-weight:700;color:var(--accent-deep);opacity:0;transition:opacity .25s}
-  .copy-msg.show{opacity:1}
+  .form-note{margin:16px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.7;text-align:center}
 
   #links{padding-top:76px}
   @media (max-width:640px){#links{padding-top:60px}}
@@ -485,7 +479,7 @@
       </div>
 
       <div class="flow reveal" aria-label="制作の流れ">
-        <div class="flow-step"><span class="step-no">1</span><h4>お問い合わせ</h4><p>下のフォームで依頼文を作成し、SNSのDM等からお送りください。</p></div>
+        <div class="flow-step"><span class="step-no">1</span><h4>お問い合わせ</h4><p>下のフォームに入力して、メールでお送りください。</p></div>
         <div class="flow-step"><span class="step-no">2</span><h4>お見積り</h4><p>仕様・納期・金額・使用範囲をすり合わせて確定します。</p></div>
         <div class="flow-step"><span class="step-no">3</span><h4>ラフ確認</h4><p>構図と方向性をご確認いただき、調整します。</p></div>
         <div class="flow-step"><span class="step-no">4</span><h4>仕上げ確認</h4><p>線画・着色の段階で最終チェックをお願いします。</p></div>
@@ -514,8 +508,8 @@
         <div class="reveal">
           <p class="contact-lead">まずは、描いてほしいものを<br />聞かせてください。</p>
           <p class="contact-text">
-            フォームに入力すると、そのまま送れる依頼文を作成します。
-            コピーして、SNSのDMなど普段の連絡手段からお送りください。
+            フォームに入力して送信すると、お使いのメールアプリが開きます。
+            内容をご確認のうえ、そのままメールでお送りください。
             仕様が固まっていない段階のご相談でも大丈夫です。
           </p>
         </div>
@@ -550,16 +544,8 @@
             <input type="text" id="f-budget" name="budget" placeholder="例：予算は相談したい／〇月末までに希望" />
           </div>
 
-          <button type="submit" class="btn btn-solid form-submit">依頼文を作成する <span class="arr" aria-hidden="true">→</span></button>
-
-          <div class="output" id="output">
-            <label for="output-text">作成した依頼文</label>
-            <textarea id="output-text" rows="9" readonly></textarea>
-            <div class="copy-row">
-              <button type="button" class="btn btn-ghost" id="copy-btn" style="min-height:48px;padding:11px 24px">コピーする</button>
-              <span class="copy-msg" id="copy-msg">コピーしました。そのままDM等に貼ってお送りください。</span>
-            </div>
-          </div>
+          <button type="submit" class="btn btn-solid form-submit">メールで問い合わせる <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-note">ボタンを押すとメールアプリが開きます。入力内容が件名と本文に入りますので、ご確認のうえ送信してください。</p>
         </form>
       </div>
     </div>
@@ -628,10 +614,8 @@
   });
 
   var form = document.getElementById("inquiry-form");
-  var output = document.getElementById("output");
-  var outputText = document.getElementById("output-text");
-  var copyBtn = document.getElementById("copy-btn");
-  var copyMsg = document.getElementById("copy-msg");
+  // 受取用メールアドレスが決まったら、ここを実際のアドレスに差し替えてください。
+  var CONTACT_EMAIL = "your-email@example.com";
 
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -641,6 +625,7 @@
     var catEl = form.querySelector('input[name="category"]:checked');
     var category = catEl ? catEl.value : "その他・未定";
     if (!name || !detail) return;
+    var subject = "【ご依頼のご相談】" + category + "（" + name + "様）";
     var lines = [
       "うのおつゆ様",
       "",
@@ -655,27 +640,14 @@
     ];
     if (budget) lines.push("", "■ ご予算・希望納期", budget);
     lines.push("", "お見積りとスケジュールについて、ご相談できれば幸いです。", "よろしくお願いいたします。");
-    outputText.value = lines.join("\n");
-    output.classList.add("show");
-    copyMsg.classList.remove("show");
-    output.scrollIntoView({ behavior:"smooth", block:"nearest" });
-  });
-
-  copyBtn.addEventListener("click", function(){
-    var text = outputText.value;
-    function done(){
-      copyMsg.classList.add("show");
-      setTimeout(function(){ copyMsg.classList.remove("show"); }, 4000);
-    }
-    function fallback(){
-      outputText.removeAttribute("readonly");
-      outputText.select();
-      try { document.execCommand("copy"); done(); } catch(e) {}
-      outputText.setAttribute("readonly", "");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else fallback();
+    var mailto = "mailto:" + CONTACT_EMAIL
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(lines.join("\n"));
+    var link = document.createElement("a");
+    link.href = mailto;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   });
 })();
 </script>
