@@ -26,7 +26,7 @@
     --mist:#c3d2de;
     --header-bg:rgba(243,246,248,.88);
     --shadow:0 24px 60px -28px rgba(34,49,64,.38);
-    --slideshow-h:78svh;  /* compact stage; the content below already shows on load */
+    --slideshow-h:100svh;  /* the stage fills the screen; see .slideshow for the fit */
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -297,23 +297,24 @@
     position:relative;margin:0;padding:0;width:100%;
     /* One single sheet: the slideshow and the content below it scroll
        together in normal flow — nothing sticks or slides over it.
-       A compact stage rather than the full screen, so the content
-       below is already visible on load. */
-    height:78vh;
-    height:var(--slideshow-h);
+       The picture fills the screen: the panel is as large as it can
+       be while the front picture still fits whole (never cropped)
+       with a gap of background before the next picture wraps around
+       the cylinder. On wide screens the height is the limit and the
+       stage is exactly one screen tall; on tall narrow screens the
+       width is the limit, so the stage ends just below the picture
+       and the sheet below follows immediately — no empty strip. */
+    --panel-w:min(38vw,calc((var(--slideshow-h) - 144px)*.707));
+    height:min(100vh,calc(var(--panel-w)*1.4145 + 144px));
+    height:min(var(--slideshow-h),calc(var(--panel-w)*1.4145 + 144px));
     overflow:hidden;
-    /* Panel width is capped by both the screen width and the stage
-       height, so all three pictures fit whole — side panels and the
-       gaps between them included — with nothing cropped by the
-       screen edges or the header. */
-    --panel-w:min(30vw,calc((var(--slideshow-h) - 196px)*.707),320px);
     background:#5b7a94;
   }
   @media (max-width:900px){
-    .slideshow{--panel-w:min(38vw,calc((var(--slideshow-h) - 196px)*.707),300px)}
+    .slideshow{--panel-w:min(68vw,calc((var(--slideshow-h) - 144px)*.707))}
   }
   @media (max-width:640px){
-    .slideshow{--panel-w:min(44vw,calc((var(--slideshow-h) - 196px)*.707))}
+    .slideshow{--panel-w:min(82vw,calc((var(--slideshow-h) - 144px)*.707))}
   }
   .slideshow-inner{position:absolute;inset:0}
   .slide-viewport{
@@ -323,7 +324,7 @@
   .slide-viewport.dragging{cursor:grabbing}
   .slide-track{position:absolute;inset:0;transform-style:preserve-3d}
   .slide{
-    position:absolute;left:50%;top:47%;
+    position:absolute;left:50%;top:calc(50% + 12px);
     width:var(--panel-w);aspect-ratio:1240/1754;
     overflow:hidden;background:#fff;border-radius:0;
     border:1px solid rgba(67,94,118,.16);
@@ -355,9 +356,11 @@
       rgba(34,49,64,var(--shade-r,0)) 100%);
   }
   @media (max-height:560px){
-    :root{--slideshow-h:88svh}
-    .slideshow{--panel-w:min(34vw,calc((var(--slideshow-h) - 150px)*.707),300px)}
-    .slide{top:46%}
+    .slideshow{
+      --panel-w:min(42vw,calc((var(--slideshow-h) - 120px)*.707));
+      height:min(var(--slideshow-h),calc(var(--panel-w)*1.4145 + 120px));
+    }
+    .slide{top:calc(50% + 10px)}
   }
   .slideshow-scrim{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
   .slideshow-scrim.top{top:0;height:130px;background:linear-gradient(180deg,rgba(51,78,99,.38),rgba(51,78,99,0))}
@@ -375,41 +378,6 @@
   .slide-arrow.next{right:max(22px,calc(50% - var(--panel-w)*1.34))}
   .slide-arrow svg{width:20px;height:20px}
   @media (max-width:900px){.slide-arrow{display:none}}
-
-  .slideshow-ui{
-    position:absolute;left:0;right:0;bottom:0;z-index:3;
-    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
-    padding:0 28px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    color:#fff;text-shadow:0 1px 14px rgba(51,78,99,.55),0 0 5px rgba(51,78,99,.45);
-  }
-  .slide-counter{font-family:"Archivo",sans-serif;font-size:13px;font-weight:700;letter-spacing:.24em;min-width:74px}
-  .slide-counter .total{opacity:.45}
-  .slide-dots{display:flex;gap:8px;align-items:center;min-width:74px;justify-content:flex-end}
-  .slide-dot{
-    width:26px;height:26px;padding:0;border:none;background:transparent;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .slide-dot::before{
-    content:"";width:8px;height:8px;border-radius:999px;
-    background:rgba(255,255,255,.42);transition:width .35s,background .35s;
-  }
-  .slide-dot.active::before{width:26px;background:#fff}
-  .scroll-cue{
-    display:flex;flex-direction:column;align-items:center;gap:9px;
-    background:none;border:none;color:#fff;padding:6px 14px;min-height:44px;
-    font-family:"Archivo",sans-serif;font-size:11px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;
-  }
-  .scroll-cue .cue-line{position:relative;width:1.5px;height:34px;background:rgba(255,255,255,.38);overflow:hidden}
-  .scroll-cue .cue-line::after{
-    content:"";position:absolute;left:0;top:-45%;width:100%;height:45%;
-    background:#fff;animation:cue-drop 2.1s cubic-bezier(.65,0,.35,1) infinite;
-  }
-  @keyframes cue-drop{0%{top:-45%}60%,100%{top:105%}}
-  @media (max-width:640px){
-    .slideshow-ui{padding-left:18px;padding-right:18px}
-    .slide-counter,.slide-dots{min-width:60px}
-    .scroll-cue{letter-spacing:.3em}
-  }
 
   /* ===== Content below the slideshow: the same single sheet =====
      No rounded top, shadow, or grab handle — it is not a separate
@@ -430,7 +398,7 @@
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .hv-ring,.marquee-track,.hero-status i,.scroll-cue .cue-line::after{animation:none}
+    .hv-ring,.marquee-track,.hero-status i{animation:none}
     .reveal.in{animation:none}
     .btn,.plate,.plate-art .shape{transition:none}
   }
@@ -464,7 +432,7 @@
   <!-- スライドショー（円柱カルーセル）：絵を差し替えるときは assets/slide-1.jpg 〜 slide-3.jpg を
        同じ名前のファイルで置き換えるだけです。枚数を増やすときは下の .slide を
        1ブロック複製して、画像のパスと --slide-bg を新しい絵に変えてください
-       （ドットと枚数表示は自動で追随します）。 -->
+       ）。 -->
   <section class="slideshow" id="slideshow" aria-roledescription="カルーセル" aria-label="作品スライドショー">
     <div class="slideshow-inner" id="slideshow-inner">
       <div class="slide-viewport" id="slide-viewport">
@@ -488,14 +456,6 @@
       <button type="button" class="slide-arrow next" id="slide-next" aria-label="次の絵">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </button>
-      <div class="slideshow-ui">
-        <span class="slide-counter" aria-hidden="true"><span id="slide-current">01</span> <span class="total">/ <span id="slide-total">03</span></span></span>
-        <button type="button" class="scroll-cue" id="scroll-cue">
-          Scroll
-          <span class="cue-line" aria-hidden="true"></span>
-        </button>
-        <div class="slide-dots" id="slide-dots"></div>
-      </div>
     </div>
   </section>
 
@@ -797,32 +757,18 @@
     /* Angle between neighbouring panels and the cylinder radius, per
        panel width. The radius is deliberately larger than the value
        that would make panel edges meet ((panelW/2) / tan(step/2)), so
-       a clear gap of background shows between pictures. Narrow
-       screens turn the side panels further around the cylinder, which
-       keeps all three pictures whole inside the screen width. */
+       a clear gap of background shows between pictures. On narrow
+       screens the front picture fills the width whole and the side
+       pictures wrap around the cylinder past the screen edges,
+       coming into full view as they rotate to the front. */
     function geometry(viewportW) {
-      if (viewportW <= 640) return { stepDeg: 58, radiusFactor: 1.10 };
-      if (viewportW <= 900) return { stepDeg: 54, radiusFactor: 1.20 };
+      if (viewportW <= 640) return { stepDeg: 60, radiusFactor: 1.02 };
+      if (viewportW <= 900) return { stepDeg: 58, radiusFactor: 1.15 };
       return { stepDeg: 50, radiusFactor: 1.32 };
     }
     var pos = 0;
     var targetPos = 0;
     var lastNearest = -1;
-
-    var dotsWrap = document.getElementById("slide-dots");
-    var counterCurrent = document.getElementById("slide-current");
-    var counterTotal = document.getElementById("slide-total");
-    function pad2(v){ return (v < 10 ? "0" : "") + v; }
-    if (counterTotal) counterTotal.textContent = pad2(slideCount);
-    var dots = realSlides.map(function(_, i){
-      var dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "slide-dot";
-      dot.setAttribute("aria-label", (i + 1) + "枚目の絵を表示");
-      dot.addEventListener("click", function(){ goToIndex(i); });
-      dotsWrap.appendChild(dot);
-      return dot;
-    });
 
     function wrapOffset(d) {
       d = ((d % slideCount) + slideCount) % slideCount;
@@ -865,12 +811,6 @@
           if (i === idx) slide.removeAttribute("aria-hidden");
           else slide.setAttribute("aria-hidden", "true");
         });
-        dots.forEach(function(dot, i){
-          dot.classList.toggle("active", i === idx);
-          if (i === idx) dot.setAttribute("aria-current", "true");
-          else dot.removeAttribute("aria-current");
-        });
-        if (counterCurrent) counterCurrent.textContent = pad2(idx + 1);
       }
     }
 
@@ -1019,10 +959,6 @@
     }
     slideViewport.addEventListener("pointerup", endDrag);
     slideViewport.addEventListener("pointercancel", endDrag);
-
-    document.getElementById("scroll-cue").addEventListener("click", function(){
-      sheet.scrollIntoView({ behavior: reduceMotionQuery.matches ? "auto" : "smooth" });
-    });
 
     render();
     updateAutoplay();
