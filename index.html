@@ -541,12 +541,12 @@
     pointer-events:none;z-index:90;
   }
 
-  /* ===== Slideshow (top of the hero, above the intro and its buttons) ===== */
+  /* ===== Slideshow (between the big name and the profile) ===== */
   header{transition:background .35s,border-color .35s}
-  /* The page opens with the slideshow right under the fixed header,
-     which keeps its solid paper background from the top so the
-     picture is never hidden behind it; the header only gains its
-     bottom border once the page scrolls (see .scrolled). */
+  /* The page opens with the big name under the fixed header, then the
+     slideshow, then the profile. The header keeps its solid paper
+     background from the top and only gains its bottom border once
+     the page scrolls (see .scrolled). */
 
   main{display:block;margin:0;padding:0}
   .slideshow{
@@ -621,11 +621,11 @@
   }
   @media (max-width:640px){.sheet{padding-bottom:84px}}
 
-  /* スライドショーの置き場所（冒頭、自己紹介とボタンの上）。
-     ヘッダーのすぐ下から余白なしで始まる。 */
-  .slideshow-wrap{position:relative;margin-top:0}
+  /* スライドショーの置き場所：大きな名前（UNO OTSUYU — ILLUSTRATOR）
+     の下、「01 プロフィール」の上。名前との間に少し余白を空ける。 */
+  .slideshow-wrap{position:relative;margin-top:clamp(40px,5.5vw,64px)}
   /* スライドショーの下端の境目に貼った帯。分厚い帯の大部分は境目より下
-     （自己紹介側）に置き、スライドショーの絵には上端がほんの少しだけ被る
+     （プロフィール側）に置き、スライドショーの絵には上端がほんの少しだけ被る
      程度にして、絵が見えにくくならないようにする。模様や質感は付けず
      無地で、色・文字・丸い区切りは下の .marquee の帯と統一する
      （同じ変数を使うので、ライト／ダークどちらでも揃う）。わずかに傾け、
@@ -667,17 +667,17 @@
     .seam-tape-track{animation-duration:40s}
   }
 
-  /* ヒーローは固定ヘッダーの高さ分だけ空けて、スライドショーから始まる */
+  /* ヒーローは固定ヘッダーの高さ分だけ空けて、大きな名前から始まる */
   .sheet .hero{padding-top:64px}
   @media (max-width:720px){
     .sheet .hero{padding-top:58px}
     :root{--slideshow-h:calc(100svh - 58px)}
   }
-  /* 名前とプロフィールはスライドショーの下、テープ帯が収まる余白を
-     空けて続く。プロフィールは名前のすぐ下に置くため、セクション
-     通常の上余白より詰める */
-  .hero-intro{position:relative;padding-top:clamp(116px,12vw,156px)}
-  #about{padding-top:64px}
+  /* 名前はヘッダーの下に余白を空けて置く。プロフィールはスライド
+     ショーの下で、テープ帯（境目より下へはみ出す分）が収まる余白を
+     空けて続く。 */
+  .hero-intro{position:relative;padding-top:clamp(44px,6vw,72px)}
+  #about{padding-top:clamp(112px,11vw,148px)}
   section[id]{scroll-margin-top:78px}
   footer{margin-top:0}
 
@@ -771,10 +771,17 @@
 
   <div class="sheet" id="sheet">
   <div class="hero">
-  <!-- スライドショーは冒頭、名前とプロフィール、その下の「作品を見る」
-       「ご依頼について」ボタンの上に置く。テープ帯はその下端の境目に
-       貼り、絵には上端がほんの少しだけ被る。プロフィールはテープの
-       下から続く。 -->
+  <!-- 冒頭は大きな名前から始まり、その下にスライドショー（テープ帯付き）、
+       続いてプロフィールと「作品を見る」「ご依頼について」ボタンが来る。
+       テープ帯はスライドショーの下端の境目に貼り、絵には上端がほんの
+       少しだけ被る。 -->
+    <div class="hero-intro">
+    <div class="wrap">
+      <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
+      <h1 class="name">うのおつゆ<span class="dot" aria-hidden="true"></span></h1>
+      <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
+    </div>
+
   <div class="slideshow-wrap">
   <div class="seam-tape-wrap" aria-hidden="true">
     <div class="seam-tape">
@@ -828,14 +835,8 @@
     </div>
   </section>
   </div>
-    <div class="hero-intro">
-    <div class="wrap">
-      <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
-      <h1 class="name">うのおつゆ<span class="dot" aria-hidden="true"></span></h1>
-      <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
-    </div>
 
-    <!-- プロフィールは冒頭、名前のすぐ下に置く（下のセクションには置かない） -->
+    <!-- プロフィールはスライドショーの下に置く（下のセクションには置かない） -->
     <section id="about">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -1534,7 +1535,7 @@
   }
 
   /* Header gains its bottom border once the page scrolls. Autoplay
-     runs only while the slideshow (at the top of the hero, above
+     runs only while the slideshow (between the name and the profile, above
      the intro text and buttons) is actually in view. */
   function onScroll(){
     var y = window.scrollY;
