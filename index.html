@@ -426,34 +426,42 @@
   }
   @media (max-width:640px){.sheet{padding-bottom:84px}}
 
-  /* スライドショーとシートの境目に貼った、マスキングテープ風の帯。
-     半透明のくすんだ青に水玉と細い斜めの質感を重ね、わずかに傾けて
-     絵の下端とシートの上端の両方にまたがらせる。影は付けず、
-     上下の細いハイライトだけでテープの縁を見せる。 */
+  /* スライドショーとシートの境目に貼った帯。分厚い帯を境目の真ん中に
+     置き、絵の下端とシートの上端の両方にしっかり重ねる。模様や質感は
+     付けず無地で、色・文字・丸い区切りは下の .marquee の帯と統一する
+     （同じ変数を使うので、ライト／ダークどちらでも揃う）。わずかに傾ける。 */
   .seam-tape-wrap{
-    position:absolute;left:0;right:0;top:-60px;height:120px;
+    position:absolute;left:0;right:0;top:-140px;height:280px;
     overflow:hidden;pointer-events:none;z-index:6;
   }
   .seam-tape{
-    position:absolute;left:-2%;right:-2%;top:50%;
-    height:clamp(38px,5vw,50px);
-    transform:translateY(-50%) rotate(.85deg);
-    display:flex;align-items:center;justify-content:center;overflow:hidden;
-    background:
-      radial-gradient(circle,rgba(255,255,255,.34) 2.6px,transparent 3.4px) 0 0/28px 28px,
-      radial-gradient(circle,rgba(255,255,255,.2) 1.8px,transparent 2.5px) 14px 14px/28px 28px,
-      repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 5px,transparent 5px 11px),
-      linear-gradient(180deg,rgba(116,148,175,.86),rgba(84,116,143,.88));
-    backdrop-filter:blur(2px) saturate(1.08);
-    -webkit-backdrop-filter:blur(2px) saturate(1.08);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(34,49,64,.22);
+    position:absolute;left:-3%;right:-3%;top:50%;
+    height:clamp(80px,10vw,112px);
+    transform:translateY(-50%) rotate(2.5deg);
+    display:flex;align-items:center;overflow:hidden;
+    /* .marquee と同じ無地・不透明の色（下の絵やページは透けない） */
+    background:var(--accent-deep);color:#eef4f9;
+  }
+  /* テープの文字：同じ並びを2組つないで横へ流し、継ぎ目なくループさせる */
+  .seam-tape-track{
+    position:relative;z-index:1;display:flex;width:max-content;flex:none;
+    animation:seam-tape-scroll 50s linear infinite;will-change:transform;
+  }
+  .seam-tape-group{
+    display:flex;align-items:center;gap:26px;padding-right:26px;flex:none;
   }
   .seam-tape span{
-    font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;
-    letter-spacing:.46em;text-transform:uppercase;white-space:nowrap;
-    color:rgba(255,255,255,.94);padding-left:.46em;
+    font-family:"Archivo",sans-serif;font-size:13px;font-weight:600;
+    letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;
   }
-  @media (max-width:640px){.seam-tape span{font-size:10px;letter-spacing:.38em;padding-left:.38em}}
+  .seam-tape i{
+    width:8px;height:8px;border-radius:50%;flex:none;
+    background:var(--sky);
+  }
+  @keyframes seam-tape-scroll{to{transform:translateX(-50%)}}
+  @media (max-width:640px){
+    .seam-tape-track{animation-duration:40s}
+  }
 
   .sheet .hero{padding-top:104px}
   @media (max-width:960px){.sheet .hero{padding-top:88px}}
@@ -462,7 +470,7 @@
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .hv-ring,.marquee-track,.hero-status i{animation:none}
+    .hv-ring,.marquee-track,.seam-tape-track,.hero-status i{animation:none}
     .reveal.in{animation:none}
     .btn,.plate,.plate-art .shape{transition:none}
   }
@@ -526,7 +534,26 @@
 
   <div class="sheet" id="sheet">
   <div class="seam-tape-wrap" aria-hidden="true">
-    <div class="seam-tape"><span>Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○</span></div>
+    <div class="seam-tape">
+      <div class="seam-tape-track">
+        <div class="seam-tape-group">
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+        </div>
+        <div class="seam-tape-group">
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="hero">
     <p class="hero-vtext" aria-hidden="true">イラストレーター</p>
