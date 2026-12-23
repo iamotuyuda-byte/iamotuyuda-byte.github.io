@@ -425,6 +425,36 @@
     padding-bottom:120px;
   }
   @media (max-width:640px){.sheet{padding-bottom:84px}}
+
+  /* スライドショーとシートの境目に貼った、マスキングテープ風の帯。
+     半透明のくすんだ青に水玉と細い斜めの質感を重ね、わずかに傾けて
+     絵の下端とシートの上端の両方にまたがらせる。影は付けず、
+     上下の細いハイライトだけでテープの縁を見せる。 */
+  .seam-tape-wrap{
+    position:absolute;left:0;right:0;top:-60px;height:120px;
+    overflow:hidden;pointer-events:none;z-index:6;
+  }
+  .seam-tape{
+    position:absolute;left:-2%;right:-2%;top:50%;
+    height:clamp(38px,5vw,50px);
+    transform:translateY(-50%) rotate(.85deg);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:
+      radial-gradient(circle,rgba(255,255,255,.34) 2.6px,transparent 3.4px) 0 0/28px 28px,
+      radial-gradient(circle,rgba(255,255,255,.2) 1.8px,transparent 2.5px) 14px 14px/28px 28px,
+      repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 5px,transparent 5px 11px),
+      linear-gradient(180deg,rgba(116,148,175,.86),rgba(84,116,143,.88));
+    backdrop-filter:blur(2px) saturate(1.08);
+    -webkit-backdrop-filter:blur(2px) saturate(1.08);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(34,49,64,.22);
+  }
+  .seam-tape span{
+    font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.46em;text-transform:uppercase;white-space:nowrap;
+    color:rgba(255,255,255,.94);padding-left:.46em;
+  }
+  @media (max-width:640px){.seam-tape span{font-size:10px;letter-spacing:.38em;padding-left:.38em}}
+
   .sheet .hero{padding-top:104px}
   @media (max-width:960px){.sheet .hero{padding-top:88px}}
   section[id]{scroll-margin-top:78px}
@@ -495,6 +525,9 @@
   </section>
 
   <div class="sheet" id="sheet">
+  <div class="seam-tape-wrap" aria-hidden="true">
+    <div class="seam-tape"><span>Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○ Uno Otsuyu ○ Illustration ○</span></div>
+  </div>
   <div class="hero">
     <p class="hero-vtext" aria-hidden="true">イラストレーター</p>
     <div class="wrap hero-grid">
