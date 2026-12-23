@@ -9,7 +9,7 @@
 <meta name="description" content="イラストレーター「うのおつゆ」のホームページ。作品、プロフィール、ご依頼について。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Kaisei+Decol:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --paper:#f8fdff;
@@ -273,12 +273,48 @@
   .hero-status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;background:var(--paper)}
   .hero-status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,155,224,.45)}70%{box-shadow:0 0 0 9px rgba(43,155,224,0)}100%{box-shadow:0 0 0 0 rgba(43,155,224,0)}}
-  h1.name{
-    font-family:"Zen Old Mincho",serif;font-weight:900;white-space:nowrap;
-    font-size:clamp(54px,8.2vw,108px);line-height:1.12;letter-spacing:.03em;margin:26px 0 0;color:var(--ink);
+  /* ===== 文字ロゴ「うのおつゆ」 =====
+     マーク（輪と丸）とは別に、名前そのものをロゴとして組む。
+     装飾明朝の仮名を波打つベースラインに少しずつずらして置き、
+     「の」の後ろに薄青の水玉、「ゆ」の右上に露の丸、下に水の
+     波線を添えた、濃い青の文字ロゴ。冒頭アニメーションの真ん中と
+     トップの大きな名前で共通して使う。 */
+  .wordmark{
+    position:relative;z-index:0;display:inline-block;
+    font-family:"Kaisei Decol","Zen Old Mincho",serif;font-weight:700;
+    color:var(--ink);line-height:1;letter-spacing:0;white-space:nowrap;
+    padding:.08em .34em .3em 0;
   }
-  h1.name .dot{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--accent);margin-left:.1em;vertical-align:baseline}
-  .name-roman{margin-top:14px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:16px}
+  .wordmark .wm-ch{position:relative;display:inline-block}
+  .wordmark .wm-ch + .wm-ch{margin-left:-.07em}
+  .wordmark .wm-1{font-size:.97em;transform:translateY(.03em) rotate(-2.5deg)}
+  .wordmark .wm-2{font-size:1.06em;transform:translateY(-.055em) rotate(2deg)}
+  .wordmark .wm-3{font-size:1em;transform:translateY(.035em) rotate(-1deg)}
+  .wordmark .wm-4{font-size:.95em;transform:translateY(-.05em) rotate(-2deg)}
+  .wordmark .wm-5{font-size:1.04em;transform:translateY(.015em) rotate(1.5deg)}
+  /* 「の」の後ろの薄青の水玉（マークの輪と水玉模様の響き） */
+  .wordmark .wm-2::before{
+    content:"";position:absolute;z-index:-1;left:50%;top:54%;
+    width:.8em;height:.8em;border-radius:50%;
+    background:var(--mist);opacity:.55;
+    transform:translate(-50%,-50%);
+  }
+  /* 「ゆ」の右上へ跳ねる露の丸 */
+  .wordmark .wm-dew{
+    position:absolute;border-radius:50%;background:var(--accent);
+  }
+  .wordmark .wm-dew-1{right:.1em;top:.16em;width:.17em;height:.17em}
+  .wordmark .wm-dew-2{right:-.14em;top:-.05em;width:.1em;height:.1em;background:var(--sky)}
+  /* 下の水の波線 */
+  .wordmark .wm-wave{
+    position:absolute;left:.02em;bottom:0;width:calc(100% - .3em);height:.28em;
+    color:var(--accent);overflow:visible;
+  }
+  h1.name{
+    white-space:nowrap;
+    font-size:clamp(54px,8.2vw,108px);line-height:1.12;margin:22px 0 0;color:var(--ink);
+  }
+  .name-roman{margin-top:10px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:16px}
   .name-roman::after{content:"";height:1px;background:var(--line);flex:1;max-width:180px}
   /* プロフィールの下の「作品を見る」／「ご依頼について」ボタン */
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
@@ -699,18 +735,18 @@
   footer{margin-top:0}
 
   /* ===== オープニング =====
-     ページを開いた直後だけ全画面に被さる演出。下から明るい水色の泡
-     （大小さまざまな丸）がワーっと湧き上がり、真ん中に「うのおつゆ」
-     の文字が浮かんで、数秒で本編へ溶けていく。泡はJSが生成する。
-     JSが動かなくてもCSSアニメーションだけで自動的に消える。
-     動きを減らす設定（prefers-reduced-motion）では表示しない。 */
+     ページを開いた直後だけ全画面に被さる、シンプルな演出。
+     青っぽい大きな水玉（ベタ塗りの丸）が下からいっぱい上がってきて、
+     真ん中に「うのおつゆ」の文字が映り、数秒で本編へ溶けていく。
+     水玉はJSが生成する。JSが動かなくてもCSSアニメーションだけで
+     自動的に消える。動きを減らす設定（prefers-reduced-motion）では
+     表示しない。 */
   body.opening-active{overflow:hidden}
   #opening{
     position:fixed;inset:0;z-index:200;overflow:hidden;cursor:pointer;
     display:grid;place-items:center;
-    background:
-      radial-gradient(circle at 50% 40%,rgba(255,255,255,.96) 0%,rgba(227,245,254,.94) 46%,rgba(189,231,250,.98) 100%);
-    animation:opening-exit .7s ease 1.95s forwards;
+    background:var(--paper);
+    animation:opening-exit .7s ease 2.2s forwards;
   }
   @keyframes opening-exit{
     to{opacity:0;visibility:hidden}
@@ -722,82 +758,47 @@
   }
   body.opening-reveal #opening{pointer-events:none}
 
-  /* ブランドマークの輪と丸を大きく置いた、名前の後ろの輪 */
-  .opening-ring{
-    position:absolute;left:50%;top:50%;z-index:0;
-    width:min(72vmin,560px);aspect-ratio:1;border-radius:50%;
-    border:2px solid var(--accent);opacity:0;
-    transform:translate(-50%,-54%) scale(.7);
-    animation:opening-ring 2.3s cubic-bezier(.22,1,.36,1) .15s both;
-  }
-  .opening-ring::after{
-    content:"";position:absolute;right:6%;bottom:9%;
-    width:11%;aspect-ratio:1;border-radius:50%;background:var(--accent);
-  }
-  @keyframes opening-ring{
-    0%{opacity:0;transform:translate(-50%,-54%) scale(.7)}
-    35%{opacity:.32}
-    100%{opacity:.14;transform:translate(-50%,-54%) scale(1.06)}
-  }
-
-  /* 泡：JSが --x / --size / --delay / --duration / --sway / --o を入れる */
-  .opening-bubble{
-    position:absolute;z-index:1;left:var(--x);bottom:calc(var(--size) * -1 - 28px);
+  /* 水玉：JSが --x / --size / --delay / --duration / --o と色クラスを入れる。
+     泡のような質感は付けず、青系のベタ塗りの丸がまっすぐ上がるだけ。 */
+  .opening-polka{
+    position:absolute;z-index:1;left:var(--x);bottom:calc(var(--size) * -1 - 24px);
     width:var(--size);height:var(--size);border-radius:50%;
     margin-left:calc(var(--size) / -2);
     opacity:0;pointer-events:none;will-change:transform,opacity;
-    animation:opening-bubble var(--duration) cubic-bezier(.3,.55,.45,1) var(--delay) both;
+    animation:opening-polka var(--duration) cubic-bezier(.25,.6,.35,1) var(--delay) both;
   }
-  .opening-bubble.is-front{z-index:3}
-  .opening-bubble.is-glass{
-    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.28) 20%,rgba(143,212,247,.30) 58%,rgba(43,155,224,.45) 100%);
-    border:1.5px solid rgba(43,155,224,.5);
-    box-shadow:inset -6px -8px 14px rgba(43,155,224,.18);
-  }
-  .opening-bubble.is-solid{background:var(--sky)}
-  .opening-bubble.is-solid-deep{background:var(--accent)}
-  .opening-bubble.is-mist{background:var(--mist)}
-  .opening-bubble.is-ring{border:2.5px solid var(--accent);background:rgba(255,255,255,.14)}
-  @keyframes opening-bubble{
-    0%{opacity:0;transform:translate3d(0,0,0) scale(.7)}
-    10%{opacity:var(--o)}
-    50%{transform:translate3d(var(--sway),-56vh,0) scale(1)}
-    50%{transform:translate3d(var(--sway),-56svh,0) scale(1)}
+  .opening-polka.is-pale{background:var(--accent-soft)}
+  .opening-polka.is-mist{background:var(--mist)}
+  .opening-polka.is-pastel{background:var(--pastel)}
+  .opening-polka.is-sky{background:var(--sky)}
+  .opening-polka.is-blue{background:#5cb8ec}
+  .opening-polka.is-deep{background:var(--accent)}
+  @keyframes opening-polka{
+    0%{opacity:0;transform:translate3d(0,0,0)}
+    8%{opacity:var(--o)}
     88%{opacity:var(--o)}
-    100%{opacity:0;transform:translate3d(calc(var(--sway) * -.6),calc(-104vh - var(--size)),0) scale(1.05)}
-    100%{opacity:0;transform:translate3d(calc(var(--sway) * -.6),calc(-104svh - var(--size)),0) scale(1.05)}
+    100%{opacity:0;transform:translate3d(0,calc(-104vh - var(--size)),0)}
+    100%{opacity:0;transform:translate3d(0,calc(-104svh - var(--size)),0)}
   }
 
-  .opening-name-wrap{position:relative;z-index:2;text-align:center;padding:0 20px}
-  .opening-name{
-    margin:0;font-family:"Zen Old Mincho",serif;font-weight:900;
-    font-size:clamp(52px,11vw,104px);line-height:1.15;letter-spacing:.04em;
-    color:var(--ink);white-space:nowrap;
+  .opening-name-wrap{
+    position:relative;z-index:2;text-align:center;padding:0 20px;
+    opacity:0;animation:opening-name .8s ease .45s both;
   }
-  .opening-name .ch{
-    display:inline-block;opacity:0;
-    animation:opening-char .8s cubic-bezier(.22,1,.36,1) calc(.3s + var(--i) * .09s) both;
-  }
-  @keyframes opening-char{
-    from{opacity:0;transform:translateY(36px) scale(.92);filter:blur(6px)}
-    to{opacity:1;transform:none;filter:blur(0)}
-  }
-  .opening-name .dot{
-    display:inline-block;width:.24em;height:.24em;border-radius:50%;
-    background:var(--accent);margin-left:.1em;opacity:0;
-    animation:opening-dot .55s cubic-bezier(.34,1.56,.64,1) .92s both;
-  }
-  @keyframes opening-dot{
-    from{opacity:0;transform:translateY(.35em) scale(0)}
+  @keyframes opening-name{
+    from{opacity:0;transform:translateY(16px)}
     to{opacity:1;transform:none}
   }
-  .opening-roman{
-    margin:16px 0 0;font-size:11.5px;color:var(--ink-3);opacity:0;
-    animation:opening-roman .8s ease 1.05s both;
+  .opening-name{
+    margin:0;
+    font-size:clamp(52px,11vw,104px);line-height:1.15;
+    /* 大きな水玉の上でも文字ロゴが読めるよう、白っぽい暈しを薄く入れる */
+    text-shadow:0 0 26px rgba(248,253,255,.95),0 0 10px rgba(248,253,255,.9);
   }
-  @keyframes opening-roman{
-    from{opacity:0;transform:translateY(10px);letter-spacing:.55em}
-    to{opacity:1;transform:none;letter-spacing:.34em}
+  .opening-name .wm-wave{filter:drop-shadow(0 0 6px rgba(248,253,255,.95))}
+  .opening-roman{
+    margin:20px 0 0;font-size:11.5px;color:var(--ink-3);
+    text-shadow:0 0 14px rgba(248,253,255,.95),0 0 6px rgba(248,253,255,.9);
   }
 
   /* オープニングが溶けるタイミングで、本編の冒頭がふわりと現れる */
@@ -830,13 +831,13 @@
 </head>
 <body>
 
-<!-- オープニング：開いた直後だけ表示される演出。下から泡が湧き上がり、
-     真ん中に名前が出て、数秒で本編へつながります。タップ／クリックで
-     早送りできます。泡はJSが生成し、終わるとこの要素ごと取り除かれます。 -->
+<!-- オープニング：開いた直後だけ表示される演出。青っぽい大きな水玉が
+     下からいっぱい上がってきて、真ん中に名前が映り、数秒で本編へ
+     つながります。タップ／クリックで早送りできます。水玉はJSが生成し、
+     終わるとこの要素ごと取り除かれます。 -->
 <div id="opening" aria-hidden="true">
-  <div class="opening-ring"></div>
   <div class="opening-name-wrap">
-    <p class="opening-name"><span class="ch" style="--i:0">う</span><span class="ch" style="--i:1">の</span><span class="ch" style="--i:2">お</span><span class="ch" style="--i:3">つ</span><span class="ch" style="--i:4">ゆ</span><span class="dot"></span></p>
+    <p class="opening-name"><span class="wordmark"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span><span class="wm-dew wm-dew-1"></span><span class="wm-dew wm-dew-2"></span><svg class="wm-wave" viewBox="0 0 520 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 4, 130 26, 196 15 S 330 4, 396 15 S 486 24, 516 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
     <p class="opening-roman latin">Uno Otsuyu — Illustrator</p>
   </div>
 </div>
@@ -961,7 +962,7 @@
     <div class="hero-intro">
     <div class="wrap">
       <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
-      <h1 class="name">うのおつゆ<span class="dot" aria-hidden="true"></span></h1>
+      <h1 class="name" aria-label="うのおつゆ"><span class="wordmark" aria-hidden="true"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span><span class="wm-dew wm-dew-1"></span><span class="wm-dew wm-dew-2"></span><svg class="wm-wave" viewBox="0 0 520 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 4, 130 26, 196 15 S 330 4, 396 15 S 486 24, 516 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
       <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
     </div>
 
@@ -1509,8 +1510,8 @@
   var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ===== オープニング =====
-     下から明るい水色の泡（大小さまざまな丸）がワーっと湧き上がり、
-     真ん中に「うのおつゆ」が出て、約2秒後から本編へ溶けていく。
+     青っぽい大きな水玉が下からいっぱい上がってきて、真ん中に
+     「うのおつゆ」が映り、約2.2秒後から本編へ溶けていく。
      タップ／クリック・キー・スクロールで早送りできる。動きを減らす
      設定のときと、ページ内リンク（#works など）で直接開いたときは
      出さずにすぐ本編を見せる。 */
@@ -1523,31 +1524,33 @@
       return;
     }
 
-    /* 泡を生成する。横位置は画面全体へ均しつつ少しずらし、大きさは
-       小さいもの多め・大きなもの少なめに混ぜる。 */
-    var kinds = ["is-glass", "is-glass", "is-solid", "is-mist", "is-ring", "is-solid-deep"];
-    var count = window.innerWidth < 640 ? 34 : 48;
-    var maxSize = window.innerWidth < 640 ? 104 : 148;
+    /* 水玉を生成する。横位置は画面全体へ均しつつ少しずらし、丸は
+       大きめを中心に混ぜる。色は青系のベタ塗りで、濃い青は少なめ。 */
+    var kinds = ["is-pale", "is-mist", "is-pastel", "is-pastel", "is-sky", "is-sky", "is-blue", "is-deep"];
+    var narrow = window.innerWidth < 640;
+    var count = narrow ? 56 : 84;
+    var maxSize = narrow ? 230 : 300;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i++) {
       var r = Math.random();
-      var size = r < 0.55 ? 8 + Math.random() * 26
-        : r < 0.86 ? 34 + Math.random() * 44
-        : 78 + Math.random() * (maxSize - 78);
+      var size = r < 0.3 ? 28 + Math.random() * 36
+        : r < 0.75 ? 64 + Math.random() * 76
+        : 140 + Math.random() * (maxSize - 140);
       var kind = kinds[Math.floor(Math.random() * kinds.length)];
-      var bubble = document.createElement("span");
-      bubble.className = "opening-bubble " + kind + (Math.random() < 0.18 ? " is-front" : "");
-      bubble.style.setProperty("--x", (((i + Math.random()) / count) * 100).toFixed(2) + "%");
-      bubble.style.setProperty("--size", size.toFixed(0) + "px");
-      bubble.style.setProperty("--delay", (Math.random() * Math.random() * 0.95).toFixed(2) + "s");
-      bubble.style.setProperty("--duration", (1.7 + Math.random() * 0.95).toFixed(2) + "s");
-      bubble.style.setProperty("--sway", ((Math.random() - 0.5) * 72).toFixed(0) + "px");
-      var opacity = kind === "is-solid-deep" ? 0.5 + Math.random() * 0.35
-        : kind === "is-ring" ? 0.45 + Math.random() * 0.4
-        : 0.55 + Math.random() * 0.45;
-      if (size > 90) opacity *= 0.75; /* 大きな泡は薄くして名前を邪魔しない */
-      bubble.style.setProperty("--o", opacity.toFixed(2));
-      frag.appendChild(bubble);
+      var polka = document.createElement("span");
+      polka.className = "opening-polka " + kind;
+      polka.style.setProperty("--x", (((i + Math.random()) / count) * 100).toFixed(2) + "%");
+      polka.style.setProperty("--size", size.toFixed(0) + "px");
+      /* 大半は最初に一斉に上がり、残りが少し遅れて続く */
+      var delay = Math.random() < 0.7 ? Math.random() * 0.45 : 0.45 + Math.random() * 0.55;
+      polka.style.setProperty("--delay", delay.toFixed(2) + "s");
+      polka.style.setProperty("--duration", (1.7 + Math.random() * 0.8).toFixed(2) + "s");
+      var opacity = kind === "is-deep" ? 0.6 + Math.random() * 0.2
+        : kind === "is-blue" ? 0.7 + Math.random() * 0.25
+        : 0.82 + Math.random() * 0.18;
+      if (size > 160) opacity *= 0.9; /* 特に大きな丸は少し薄くして名前を邪魔しない */
+      polka.style.setProperty("--o", opacity.toFixed(2));
+      frag.appendChild(polka);
     }
     el.appendChild(frag);
 
@@ -1595,15 +1598,15 @@
     window.addEventListener("keydown", onKey, true);
     window.addEventListener("wheel", leave, { passive: true });
 
-    /* 通常の流れ：CSSのフェード（1.95秒〜）に合わせて本編を出し、
+    /* 通常の流れ：CSSのフェード（2.2秒〜）に合わせて本編を出し、
        溶け終わったら要素を取り除く。念のための最終タイマーも置く。 */
     revealTimer = window.setTimeout(function(){
       if (done) return;
       done = true;
       reveal();
       cleanup();
-    }, 1950);
-    removeTimer = window.setTimeout(finish, 2750);
+    }, 2200);
+    removeTimer = window.setTimeout(finish, 3000);
   })();
 
   /* ===== ハンバーガーメニュー =====
