@@ -522,12 +522,26 @@
   .form-note{margin:16px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.7;text-align:center}
 
   .link-list{border-top:1.5px solid var(--accent-deep)}
-  .link-row{display:flex;align-items:center;gap:22px;padding:26px 6px;border-bottom:1px solid var(--line)}
-  .link-mark{width:34px;height:34px;border-radius:50%;background:var(--accent);flex:none;position:relative}
-  .link-mark::after{content:"";position:absolute;inset:9px;border:2px solid #fff;border-radius:50%}
+  .link-row{display:flex;align-items:center;gap:22px;padding:22px 6px;border-bottom:1px solid var(--line)}
+  .link-mark{
+    width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;
+    flex:none;display:flex;align-items:center;justify-content:center;
+  }
+  .link-mark svg{width:26px;height:26px}
+  /* 成人向けTwitterは一般向けと見分けられるよう、濃い青の丸にする */
+  .link-row[data-sns="twitter-adult"] .link-mark{background:var(--ink)}
+  .link-main{min-width:0}
   .link-row h3{margin:0;font-size:17px;font-weight:900;letter-spacing:.06em}
   .link-row p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
   .link-state{margin-left:auto;font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--ink-3);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;white-space:nowrap}
+  @media (max-width:640px){
+    .link-row{gap:15px;padding:18px 2px}
+    .link-mark{width:46px;height:46px}
+    .link-mark svg{width:23px;height:23px}
+    .link-row h3{font-size:15.5px}
+    .link-row p{font-size:12.5px}
+    .link-state{padding:5px 11px}
+  }
 
   footer{margin-top:120px;background:var(--pastel);color:var(--pastel-ink);padding:64px 0 44px}
   .footer-in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
@@ -720,6 +734,29 @@
       <path d="M23 22 V17 a9 9 0 0 1 18 0 V22"/>
       <circle cx="32" cy="39" r="7"/>
       <path d="M32 35.5 L33.2 38 L36 38.2 L33.9 40 L34.5 42.8 L32 41.2 L29.5 42.8 L30.1 40 L28 38.2 L30.8 38 Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <!-- SNSアイコン：Twitter(X) / Instagram / Bluesky / TikTok / YouTube -->
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M5 4.5 L19 19.5 M19 4.5 L5 19.5"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-bluesky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 10.2 C10.6 7.2 7.8 4.9 4.2 4.2 C4.6 8.4 5.6 11.4 7.4 13.2 C6.2 13.4 5 13.2 3.8 12.6 C5.2 16.4 8.2 18.4 12 17.6"/>
+      <path d="M12 10.2 C13.4 7.2 16.2 4.9 19.8 4.2 C19.4 8.4 18.4 11.4 16.6 13.2 C17.8 13.4 19 13.2 20.2 12.6 C18.8 16.4 15.8 18.4 12 17.6"/>
+      <path d="M12 10.2 V17.6"/>
+    </symbol>
+    <symbol id="icon-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15.5 4 V15.2"/>
+      <path d="M15.5 4 C16.2 6.8 18 8.6 20.8 9.1"/>
+      <circle cx="10.6" cy="17.4" r="4.4"/>
+    </symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <rect x="2.8" y="6" width="18.4" height="12.5" rx="4"/>
+      <path d="M10.2 9.6 L15.4 12.25 L10.2 14.9 Z" fill="currentColor" stroke="none"/>
     </symbol>
   </defs>
 </svg>
@@ -1090,12 +1127,55 @@
         <p class="sec-note">SNSアカウントへのリンクは、準備が整い次第こちらに掲載します。</p>
       </div>
 
+      <!-- SNSリンク（仮実装）：アカウントが決まったら、各行の <div class="link-row" ...> を
+           <a class="link-row" href="アカウントのURL" target="_blank" rel="noopener" ...> に変えて
+           「準備中」の表示を外すだけで、実際のリンクになります。 -->
       <div class="link-list reveal">
-        <div class="link-row">
-          <span class="link-mark" aria-hidden="true"></span>
-          <div>
-            <h3>うのおつゆ</h3>
-            <p>SNSアカウント。作品の公開とお知らせはこちら。</p>
+        <div class="link-row" data-sns="twitter">
+          <span class="link-mark" aria-hidden="true"><svg><use href="#icon-x"/></svg></span>
+          <div class="link-main">
+            <h3>Twitter（一般向け）</h3>
+            <p>作品の公開とお知らせはこちら。</p>
+          </div>
+          <span class="link-state">準備中</span>
+        </div>
+        <div class="link-row" data-sns="twitter-adult">
+          <span class="link-mark" aria-hidden="true"><svg><use href="#icon-x"/></svg></span>
+          <div class="link-main">
+            <h3>Twitter（成人向け）</h3>
+            <p>成人向け作品とお知らせはこちら。</p>
+          </div>
+          <span class="link-state">準備中</span>
+        </div>
+        <div class="link-row" data-sns="instagram">
+          <span class="link-mark" aria-hidden="true"><svg><use href="#icon-instagram"/></svg></span>
+          <div class="link-main">
+            <h3>Instagram</h3>
+            <p>イラストの投稿はこちら。</p>
+          </div>
+          <span class="link-state">準備中</span>
+        </div>
+        <div class="link-row" data-sns="bluesky">
+          <span class="link-mark" aria-hidden="true"><svg><use href="#icon-bluesky"/></svg></span>
+          <div class="link-main">
+            <h3>Bluesky</h3>
+            <p>作品の公開とお知らせはこちら。</p>
+          </div>
+          <span class="link-state">準備中</span>
+        </div>
+        <div class="link-row" data-sns="tiktok">
+          <span class="link-mark" aria-hidden="true"><svg><use href="#icon-tiktok"/></svg></span>
+          <div class="link-main">
+            <h3>TikTok</h3>
+            <p>動画の投稿はこちら。</p>
+          </div>
+          <span class="link-state">準備中</span>
+        </div>
+        <div class="link-row" data-sns="youtube">
+          <span class="link-mark" aria-hidden="true"><svg><use href="#icon-youtube"/></svg></span>
+          <div class="link-main">
+            <h3>YouTube</h3>
+            <p>動画の投稿はこちら。</p>
           </div>
           <span class="link-state">準備中</span>
         </div>
