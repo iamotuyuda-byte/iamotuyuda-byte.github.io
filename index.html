@@ -1310,8 +1310,10 @@
   /* ===== ハンバーガーメニュー =====
      三本線ボタンで全画面メニューを開閉する。開いている間は背景の
      スクロールを止め、Tabキーはヘッダーとメニュー内だけを巡る。
-     項目を押すと閉じてそのセクションへ移動する（お知らせ詳細ページ
-     からでも、ハッシュの変化でホームへ戻って該当セクションへ移る）。
+     項目を押すと閉じてそのセクションへ移動する。移動はリンクの
+     既定動作やハッシュの変化任せにせず、下の goToSection() で
+     明示的に行う（お知らせ詳細ページでホームが隠れているときや、
+     すでに同じハッシュのときでも確実に飛べるようにするため）。
      Escキー、メニューの背景クリック、ブラウザの戻るでも閉じる。 */
   var menuBtn = document.getElementById("menu-btn");
   var menuBtnLabel = document.getElementById("menu-btn-label");
@@ -1337,10 +1339,17 @@
   if (menuBtn && siteMenu) {
     menuBtn.addEventListener("click", function(){ setMenu(!menuOpen, false); });
     siteMenu.addEventListener("click", function(ev){
-      /* 項目を押したら閉じて移動する（移動自体はリンクの既定動作）。
-         項目以外の背景を押したときも閉じる。 */
-      if (ev.target.closest && ev.target.closest("a")) setMenu(false, false);
-      else setMenu(false, true);
+      /* 項目を押したら、既定のリンク移動は止めて、メニューを閉じて
+         から goToSection() で該当セクションへ確実に移動する。
+         項目以外の背景を押したときは閉じるだけ。 */
+      var link = ev.target.closest ? ev.target.closest("a") : null;
+      if (link) {
+        ev.preventDefault();
+        setMenu(false, false);
+        goToSection(link.getAttribute("href"));
+      } else {
+        setMenu(false, true);
+      }
     });
     document.addEventListener("keydown", function(ev){
       if (!menuOpen) return;
@@ -1619,10 +1628,20 @@
   var infoDetails = infoPage ? Array.prototype.slice.call(infoPage.querySelectorAll(".info-detail")) : [];
   var homeScrollY = null;
   var lastInfoKey = null;
-  /* ページ全体の滑らかスクロールに引きずられず、瞬時に位置を移す */
+  /* ページ全体の滑らかスクロールに引きずられず、瞬時に位置を移す。
+     behavior:"instant" は対応していないブラウザがあるため、
+     scroll-behavior を一時的に auto にして確実に瞬時移動させる。 */
   function jumpTo(y) {
-    try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
-    catch (err) { window.scrollTo(0, y); }
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+  /* 要素の先頭（固定ヘッダー分の scroll-margin を引いた位置）へ瞬時移動 */
+  function jumpToElement(el) {
+    var margin = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+    jumpTo(el.getBoundingClientRect().top + window.scrollY - margin);
   }
 
   function infoKeyFromHash() {
@@ -1655,7 +1674,7 @@
     var target = hash && hash !== "#news" && hash !== "#top"
       ? document.querySelector(hash) : null;
     if (target) {
-      target.scrollIntoView({ behavior: "instant" });
+      jumpToElement(target);
     } else if (hash === "#top") {
       jumpTo(0);
     } else if (homeScrollY !== null) {
@@ -1672,6 +1691,42 @@
     var key = infoKeyFromHash();
     if (key) openInfo(key, focusTitle);
     else closeInfo(window.location.hash);
+  }
+  /* ハンバーガーメニューの項目からホームの各セクションへ移動する。
+     お知らせ詳細ページを開いているときは、まずホームを表示し直して
+     から移動する（隠れている要素へはスクロールできないため）。
+     URLのハッシュは pushState で更新し、hashchange 経由の二重処理や
+     ブラウザ既定のジャンプと競合させない。すでに同じハッシュでも
+     スクロールは必ず行う。 */
+  function goToSection(hash) {
+    if (!hash || hash.charAt(0) !== "#") return;
+    if (document.body.classList.contains("info-open")) {
+      document.body.classList.remove("info-open");
+      if (infoPage) infoPage.hidden = true;
+      infoDetails.forEach(function(d){ d.hidden = true; });
+      lastInfoKey = null;
+      homeScrollY = null;
+    }
+    if (window.location.hash !== hash) {
+      try { window.history.pushState(null, "", hash); }
+      catch (err) { /* ハッシュを更新できなくても移動自体は行う */ }
+    }
+    var target = hash === "#top" ? null : document.querySelector(hash);
+    /* メニューを閉じたことによるスクロール固定の解除と、ホームの
+       再表示がレイアウトに反映されてからスクロールを始める */
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){
+        if (!target) {
+          if (reduceMotionQuery.matches) jumpTo(0);
+          else window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+        } else if (reduceMotionQuery.matches) {
+          jumpToElement(target);
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        onScroll();
+      });
+    });
   }
   window.addEventListener("hashchange", function(){ routeInfo(true); });
   routeInfo(false);
