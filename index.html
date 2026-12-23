@@ -26,7 +26,7 @@
     --mist:#c3d2de;
     --header-bg:rgba(243,246,248,.88);
     --shadow:0 24px 60px -28px rgba(34,49,64,.38);
-    --slideshow-h:78svh;  /* compact stage; the sheet below already shows on load */
+    --slideshow-h:78svh;  /* compact stage; the content below already shows on load */
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -292,17 +292,20 @@
   header.at-top nav.main a.cta{background:#334e63;color:#fff}
   header.at-top nav.main a.cta:hover{background:#fff;color:#334e63}
 
+  main{display:block;margin:0;padding:0}
   .slideshow{
-    position:sticky;top:0;z-index:0;padding:0;
-    /* A compact stage rather than the full screen: the sheet that
-       scrolls over it is already visible below it on load. */
+    position:relative;margin:0;padding:0;width:100%;
+    /* One single sheet: the slideshow and the content below it scroll
+       together in normal flow — nothing sticks or slides over it.
+       A compact stage rather than the full screen, so the content
+       below is already visible on load. */
     height:78vh;
     height:var(--slideshow-h);
     overflow:hidden;
     /* Panel width is capped by both the screen width and the stage
        height, so all three pictures fit whole — side panels and the
        gaps between them included — with nothing cropped by the
-       screen edges, the header, or the sheet. */
+       screen edges or the header. */
     --panel-w:min(30vw,calc((var(--slideshow-h) - 196px)*.707),320px);
     background:#5b7a94;
   }
@@ -312,7 +315,7 @@
   @media (max-width:640px){
     .slideshow{--panel-w:min(44vw,calc((var(--slideshow-h) - 196px)*.707))}
   }
-  .slideshow-inner{position:absolute;inset:0;will-change:transform,filter}
+  .slideshow-inner{position:absolute;inset:0}
   .slide-viewport{
     position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab;
     perspective:1350px;perspective-origin:50% 44%;
@@ -408,19 +411,19 @@
     .scroll-cue{letter-spacing:.3em}
   }
 
-  /* ===== Content sheet that slides over the slideshow ===== */
+  /* ===== Content below the slideshow: the same single sheet =====
+     No rounded top, shadow, or grab handle — it is not a separate
+     sheet sliding over the slideshow, just the continuation of the
+     one page, meeting the slideshow stage at a straight seam. */
   .sheet{
-    position:relative;z-index:1;background:var(--paper);
-    border-radius:30px 30px 0 0;
-    box-shadow:0 -34px 70px -18px rgba(34,49,64,.35);
+    /* Flush with the screen edges and with the slideshow above it:
+       no margin, no inset, no rounded corners — one sheet, edge to edge. */
+    position:relative;background:var(--paper);
+    margin:0;width:100%;border-radius:0;
     padding-bottom:120px;
   }
-  .sheet::before{
-    content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
-    width:52px;height:5px;border-radius:999px;background:var(--sky);opacity:.75;
-  }
-  @media (max-width:640px){.sheet{border-radius:24px 24px 0 0;padding-bottom:84px}}
-  .sheet .hero{padding-top:104px;border-radius:30px 30px 0 0}
+  @media (max-width:640px){.sheet{padding-bottom:84px}}
+  .sheet .hero{padding-top:104px}
   @media (max-width:960px){.sheet .hero{padding-top:88px}}
   section[id]{scroll-margin-top:78px}
   footer{margin-top:0}
@@ -777,7 +780,6 @@
 
   /* ===== Slideshow ===== */
   var slideshow = document.getElementById("slideshow");
-  var slideshowInner = document.getElementById("slideshow-inner");
   var slideViewport = document.getElementById("slide-viewport");
   var slideTrack = document.getElementById("slide-track");
   var sheet = document.getElementById("sheet");
@@ -950,7 +952,7 @@
     /* Swipe / drag: the finger traces the cylinder surface, so the
        front panel follows the finger and the side panels swing around
        with it. Vertical movement is left to the page scroll
-       (touch-action: pan-y), which brings the sheet up over the stage. */
+       (touch-action: pan-y), which scrolls the one sheet as a whole. */
     var drag = null;
     slideViewport.addEventListener("pointerdown", function(ev){
       if (ev.button !== undefined && ev.button > 0) return;
@@ -1026,7 +1028,9 @@
     updateAutoplay();
   }
 
-  /* Header state + slideshow parallax as the sheet slides over it. */
+  /* Header state as the single sheet scrolls: transparent with white
+     text over the slideshow stage, solid once past it. Autoplay
+     pauses once the slideshow has scrolled mostly out of view. */
   function onScroll(){
     var y = window.scrollY;
     var stageH = slideshow ? slideshow.offsetHeight : (window.innerHeight || 1);
@@ -1036,17 +1040,6 @@
     if (covered !== slideCovered) {
       slideCovered = covered;
       updateAutoplay();
-    }
-    if (slideshowInner && !reduceMotionQuery.matches) {
-      var p = Math.min(Math.max(y / (stageH * 0.9), 0), 1);
-      if (p <= 0) {
-        slideshowInner.style.transform = "";
-        slideshowInner.style.filter = "";
-      } else {
-        slideshowInner.style.transform =
-          "translateY(" + (p * 46).toFixed(1) + "px) scale(" + (1 - p * 0.045).toFixed(4) + ")";
-        slideshowInner.style.filter = "brightness(" + (1 - p * 0.16).toFixed(3) + ")";
-      }
     }
   }
   window.addEventListener("scroll", onScroll, { passive:true });
