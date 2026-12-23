@@ -288,8 +288,8 @@
   /* ===== Slideshow (opening screen) ===== */
   header{transition:background .35s,border-color .35s}
   /* Over the slideshow the header is transparent, so its text is
-     white in both colour schemes. The picture now runs almost to
-     the screen edges, right under the header, so the brand and the
+     white in both colour schemes. The picture now runs right to
+     the screen edges, under the header, so the brand and the
      nav each sit on a translucent slate pill to stay readable over
      a light picture without covering it with a full bar. */
   header.at-top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
@@ -319,26 +319,20 @@
     position:relative;margin:0;padding:0;width:100%;
     /* One single sheet: the slideshow and the content below it scroll
        together in normal flow — nothing sticks or slides over it.
-       The picture fills the screen with very little margin around
-       it: the panel is as large as it can be while the front picture
-       still fits whole (never cropped) — about 12px above and below,
-       and on phones about 2vw at each side — with a gap of
-       background before the next picture wraps around the cylinder.
-       On wide screens the height is the limit and the stage is
-       exactly one screen tall; on tall narrow screens the width is
-       the limit, so the stage ends just below the picture and the
-       sheet below follows immediately — no empty strip. */
-    --panel-w:min(46vw,calc((var(--slideshow-h) - 24px)*.707));
-    height:min(100vh,calc(var(--panel-w)*1.4145 + 24px));
-    height:min(var(--slideshow-h),calc(var(--panel-w)*1.4145 + 24px));
+       No margin around the picture at all: the panel is as large as
+       it can be while the front picture still fits whole (never
+       cropped), so it touches the screen edges — left and right on
+       tall narrow screens, top and bottom on wide screens — with a
+       gap of background before the next picture wraps around the
+       cylinder. On wide screens the height is the limit and the
+       stage is exactly one screen tall; on tall narrow screens the
+       width is the limit, so the stage ends right at the picture's
+       bottom edge and the sheet below follows immediately. */
+    --panel-w:min(100vw,calc(var(--slideshow-h)*.7069));
+    height:min(100vh,calc(var(--panel-w)*1.4146));
+    height:min(var(--slideshow-h),calc(var(--panel-w)*1.4146));
     overflow:hidden;
     background:#5b7a94;
-  }
-  @media (max-width:900px){
-    .slideshow{--panel-w:min(92vw,calc((var(--slideshow-h) - 24px)*.707))}
-  }
-  @media (max-width:640px){
-    .slideshow{--panel-w:min(96vw,calc((var(--slideshow-h) - 24px)*.707))}
   }
   .slideshow-inner{position:absolute;inset:0}
   .slide-viewport{
@@ -351,7 +345,7 @@
     position:absolute;left:50%;top:50%;
     width:var(--panel-w);aspect-ratio:1240/1754;
     overflow:hidden;background:#fff;border-radius:0;
-    border:1px solid rgba(67,94,118,.16);
+    border:none;
     box-shadow:none;
     user-select:none;-webkit-user-select:none;
     backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -378,12 +372,6 @@
       rgba(34,49,64,0) 42%,
       rgba(255,255,255,var(--sheen,0)) 62%,
       rgba(34,49,64,var(--shade-r,0)) 100%);
-  }
-  @media (max-height:560px){
-    .slideshow{
-      --panel-w:min(48vw,calc((var(--slideshow-h) - 20px)*.707));
-      height:min(var(--slideshow-h),calc(var(--panel-w)*1.4145 + 20px));
-    }
   }
   .slideshow-scrim{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
   .slideshow-scrim.top{top:0;height:92px;background:linear-gradient(180deg,rgba(51,78,99,.3),rgba(51,78,99,0))}
