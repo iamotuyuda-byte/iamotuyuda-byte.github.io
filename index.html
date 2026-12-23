@@ -248,7 +248,6 @@
   }
 
   .hero{position:relative;padding:158px 0 0;overflow:hidden;background:linear-gradient(180deg,var(--sky-soft) 0%,var(--paper) 72%)}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
   .hero-status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;background:var(--paper)}
   .hero-status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,127,154,.45)}70%{box-shadow:0 0 0 9px rgba(95,127,154,0)}100%{box-shadow:0 0 0 0 rgba(95,127,154,0)}}
@@ -259,10 +258,11 @@
   h1.name .dot{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--accent);margin-left:.1em;vertical-align:baseline}
   .name-roman{margin-top:14px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:16px}
   .name-roman::after{content:"";height:1px;background:var(--line);flex:1;max-width:180px}
-  .hero-role{margin-top:34px;font-size:clamp(17px,2.4vw,21px);font-weight:900;letter-spacing:.22em}
-  .hero-role span{color:var(--accent);margin:0 .35em}
-  .hero-lead{margin-top:16px;color:var(--ink-2);font-size:15.5px;max-width:34em}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  /* プロフィールの下の「作品を見る」／「ご依頼について」ボタン */
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  @media (max-width:640px){
+    .hero-actions .btn{flex:1;justify-content:center;padding-left:16px;padding-right:16px;white-space:nowrap}
+  }
   .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 30px;border-radius:999px;font-weight:900;letter-spacing:.1em;font-size:14.5px;border:1.5px solid var(--accent-deep);transition:transform .2s,background .2s,color .2s,border-color .2s}
   .btn:hover{transform:translateY(-2px)}
   .btn-solid{background:var(--accent-deep);color:#fff}
@@ -271,25 +271,13 @@
   .btn-ghost:hover{background:var(--paper-2)}
   .btn .arr{transition:transform .2s}
   .btn:hover .arr{transform:translateX(3px)}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);letter-spacing:.1em;font-weight:700}
-
-  .hero-visual{position:relative;aspect-ratio:1/1;max-width:480px;width:100%;margin:0 auto}
-  .hv-ring{position:absolute;inset:0;animation:spin 46s linear infinite}
-  .hv-ring text{font-family:"Archivo",sans-serif;font-size:12.5px;letter-spacing:.42em;fill:var(--ink-3);text-transform:uppercase}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .hv-o{position:absolute;left:13%;top:16%;width:62%;aspect-ratio:1;border:3px solid var(--accent-deep);border-radius:50%}
-  .hv-dot{position:absolute;right:12%;bottom:15%;width:37%;aspect-ratio:1;background:var(--accent);border-radius:50%}
-  .hv-sky{position:absolute;left:2%;top:6%;width:13%;aspect-ratio:1;background:var(--sky);border-radius:50%;opacity:.85}
   .hero-vtext{
     position:absolute;right:26px;top:clamp(134px,calc(12vw + 18px),174px);writing-mode:vertical-rl;
     font-family:"Zen Old Mincho",serif;font-size:14px;letter-spacing:.5em;color:var(--ink-3);
   }
   @media (max-width:960px){
     .hero{padding-top:118px}
-    .hero-grid{grid-template-columns:1fr;gap:8px}
-    .hero-visual{max-width:340px;margin-top:26px}
     .hero-vtext{display:none}
-    .hero-meta{margin-top:36px}
   }
 
   .marquee{margin-top:84px;background:var(--accent-deep);color:#eef4f9;overflow:hidden;padding:15px 0;transform:rotate(-1.1deg) scale(1.02)}
@@ -688,17 +676,17 @@
     .sheet .hero{padding-top:58px}
     :root{--slideshow-h:calc(100svh - 58px)}
   }
-  /* 自己紹介はスライドショーの下、テープ帯が収まる余白を空けて続く */
+  /* 名前とプロフィールはスライドショーの下、テープ帯が収まる余白を
+     空けて続く。プロフィールは名前のすぐ下に置くため、セクション
+     通常の上余白より詰める */
   .hero-intro{position:relative;padding-top:clamp(116px,12vw,156px)}
-  /* プロフィールはヒーローのすぐ下。自己紹介としてひと続きに見せるため、
-     セクション通常の上余白より詰める */
-  #about{padding-top:76px}
+  #about{padding-top:64px}
   section[id]{scroll-margin-top:78px}
   footer{margin-top:0}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .hv-ring,.marquee-track,.seam-tape-track,.hero-status i{animation:none}
+    .marquee-track,.seam-tape-track,.hero-status i{animation:none}
     .reveal.in{animation:none}
     .btn,.plate,.plate-art .shape,.news-banner,.news-arrow{transition:none}
     .site-menu,.site-menu-list li,.site-menu-list a,
@@ -786,9 +774,10 @@
 
   <div class="sheet" id="sheet">
   <div class="hero">
-  <!-- スライドショーは冒頭、自己紹介の文章と「作品を見る」「お問い合わせ」
-       ボタンの上に置く。テープ帯はその下端の境目に貼り、絵には上端が
-       ほんの少しだけ被る。自己紹介はテープの下から続く。 -->
+  <!-- スライドショーは冒頭、名前とプロフィール、その下の「作品を見る」
+       「ご依頼について」ボタンの上に置く。テープ帯はその下端の境目に
+       貼り、絵には上端がほんの少しだけ被る。プロフィールはテープの
+       下から続く。 -->
   <div class="slideshow-wrap">
   <div class="seam-tape-wrap" aria-hidden="true">
     <div class="seam-tape">
@@ -844,40 +833,55 @@
   </div>
     <div class="hero-intro">
     <p class="hero-vtext" aria-hidden="true">イラストレーター</p>
-    <div class="wrap hero-grid">
-      <div>
-        <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
-        <h1 class="name">うのおつゆ<span class="dot" aria-hidden="true"></span></h1>
-        <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
-        <p class="hero-role">イラストレーター</p>
-        <p class="hero-lead">
-          キャラクターイラストを中心に、デジタルで制作しています。
-          好きな世界を描くことから、仕事の絵まで——
-          「うのおつゆ」として活動しています。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#works">作品を見る <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#commission">ご依頼について</a>
-        </div>
-        <div class="hero-meta">
-          <span>ILLUSTRATION</span>
-          <span>CHARACTER</span>
-          <span>COMMISSION</span>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <svg class="hv-ring" viewBox="0 0 200 200">
-          <defs>
-            <path id="ring-path" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
-          </defs>
-          <text><textPath href="#ring-path">Uno Otsuyu · Illustration · Character · Uno Otsuyu · Illustration · Character ·</textPath></text>
-        </svg>
-        <div class="hv-o"></div>
-        <div class="hv-dot"></div>
-        <div class="hv-sky"></div>
-      </div>
+    <div class="wrap">
+      <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
+      <h1 class="name">うのおつゆ<span class="dot" aria-hidden="true"></span></h1>
+      <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
     </div>
+
+    <!-- プロフィールは冒頭、名前のすぐ下に置く（下のセクションには置かない） -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-title">
+            <span class="sec-no">01</span>
+            <h2>プロフィール</h2>
+            <span class="sec-en latin">About</span>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="about-lead">よろしくお願いします<span class="dot">。</span>わーいわーい。</p>
+            <p class="about-text">
+              イラストレーターとして活動しています。ソーシャルゲームやアニメの
+              キャラクターイラストを中心に、デジタルで制作しています。
+            </p>
+            <p class="about-text">
+              また、DL同人のサークル「小露屋」として、同人誌の製作も行っています。
+              作品の世界観に合わせた一枚絵など、ご相談ください。
+            </p>
+            <dl class="profile-table">
+              <div><dt>名前</dt><dd>うのおつゆ</dd></div>
+              <div><dt>サークル名</dt><dd>小露屋（DL同人）</dd></div>
+              <div><dt>活動内容</dt><dd>イラスト制作 / 同人誌製作</dd></div>
+              <div><dt>得意分野</dt><dd>キャラクターイラスト、一枚絵、表紙イラスト</dd></div>
+            </dl>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="#works">作品を見る <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#commission">ご依頼について</a>
+            </div>
+          </div>
+
+          <div class="about-visual reveal" aria-hidden="true">
+            <div class="av-ring"></div>
+            <div class="av-dot"></div>
+            <div class="av-sky"></div>
+            <span class="av-label">Uno Otsuyu</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marquee-track">
@@ -886,45 +890,6 @@
     </div>
     </div><!-- /.hero-intro -->
   </div>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-title">
-          <span class="sec-no">01</span>
-          <h2>プロフィール</h2>
-          <span class="sec-en latin">About</span>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="reveal">
-          <p class="about-lead">よろしくお願いします<span class="dot">。</span>わーいわーい。</p>
-          <p class="about-text">
-            イラストレーターとして活動しています。ソーシャルゲームやアニメの
-            キャラクターイラストを中心に、デジタルで制作しています。
-          </p>
-          <p class="about-text">
-            また、DL同人のサークル「小露屋」として、同人誌の製作も行っています。
-            作品の世界観に合わせた一枚絵など、ご相談ください。
-          </p>
-          <dl class="profile-table">
-            <div><dt>名前</dt><dd>うのおつゆ</dd></div>
-            <div><dt>サークル名</dt><dd>小露屋（DL同人）</dd></div>
-            <div><dt>活動内容</dt><dd>イラスト制作 / 同人誌製作</dd></div>
-            <div><dt>得意分野</dt><dd>キャラクターイラスト、一枚絵、表紙イラスト</dd></div>
-          </dl>
-        </div>
-
-        <div class="about-visual reveal" aria-hidden="true">
-          <div class="av-ring"></div>
-          <div class="av-dot"></div>
-          <div class="av-sky"></div>
-          <span class="av-label">Uno Otsuyu</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- お知らせ：横長のバナーで表示し、押すと詳細ページ（#info-…）へ移ります。
        新しいお知らせを増やすときは、バナー1つと、下の .info-detail 1つを複製して、
