@@ -275,41 +275,30 @@
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,155,224,.45)}70%{box-shadow:0 0 0 9px rgba(43,155,224,0)}100%{box-shadow:0 0 0 0 rgba(43,155,224,0)}}
   /* ===== 文字ロゴ「うのおつゆ」 =====
      マーク（輪と丸）とは別に、名前そのものをロゴとして組む。
-     装飾明朝の仮名を波打つベースラインに少しずつずらして置き、
-     「の」の後ろに薄青の水玉、「ゆ」の右上に露の丸、下に水の
-     波線を添えた、濃い青の文字ロゴ。冒頭アニメーションの真ん中と
-     トップの大きな名前で共通して使う。 */
+     装飾明朝の仮名をまっすぐなベースラインにきつく詰めて置き、
+     文字ごとに大きさだけを少し変え、「の」を青にして、左下に
+     短い直線のバーを添えた文字だけのロゴ。水っぽい装飾
+     （波線・露の丸・後ろの丸）は付けない。冒頭アニメーションの
+     真ん中とトップの大きな名前で共通して使う。 */
   .wordmark{
-    position:relative;z-index:0;display:inline-block;
+    position:relative;display:inline-block;
     font-family:"Kaisei Decol","Zen Old Mincho",serif;font-weight:700;
     color:var(--ink);line-height:1;letter-spacing:0;white-space:nowrap;
-    padding:.08em .34em .3em 0;
+    padding:.06em .02em .24em 0;
   }
-  .wordmark .wm-ch{position:relative;display:inline-block}
-  .wordmark .wm-ch + .wm-ch{margin-left:-.07em}
-  .wordmark .wm-1{font-size:.97em;transform:translateY(.03em) rotate(-2.5deg)}
-  .wordmark .wm-2{font-size:1.06em;transform:translateY(-.055em) rotate(2deg)}
-  .wordmark .wm-3{font-size:1em;transform:translateY(.035em) rotate(-1deg)}
-  .wordmark .wm-4{font-size:.95em;transform:translateY(-.05em) rotate(-2deg)}
-  .wordmark .wm-5{font-size:1.04em;transform:translateY(.015em) rotate(1.5deg)}
-  /* 「の」の後ろの薄青の水玉（マークの輪と水玉模様の響き） */
-  .wordmark .wm-2::before{
-    content:"";position:absolute;z-index:-1;left:50%;top:54%;
-    width:.8em;height:.8em;border-radius:50%;
-    background:var(--mist);opacity:.55;
-    transform:translate(-50%,-50%);
+  /* 左下の短い直線バー */
+  .wordmark::after{
+    content:"";position:absolute;left:.05em;bottom:.02em;
+    width:1.15em;height:.075em;border-radius:999px;
+    background:var(--accent);
   }
-  /* 「ゆ」の右上へ跳ねる露の丸 */
-  .wordmark .wm-dew{
-    position:absolute;border-radius:50%;background:var(--accent);
-  }
-  .wordmark .wm-dew-1{right:.1em;top:.16em;width:.17em;height:.17em}
-  .wordmark .wm-dew-2{right:-.14em;top:-.05em;width:.1em;height:.1em;background:var(--sky)}
-  /* 下の水の波線 */
-  .wordmark .wm-wave{
-    position:absolute;left:.02em;bottom:0;width:calc(100% - .3em);height:.28em;
-    color:var(--accent);overflow:visible;
-  }
+  .wordmark .wm-ch{display:inline-block}
+  .wordmark .wm-ch + .wm-ch{margin-left:-.06em}
+  .wordmark .wm-1{font-size:.98em}
+  .wordmark .wm-2{font-size:1.06em;color:var(--accent-deep)}
+  .wordmark .wm-3{font-size:1em}
+  .wordmark .wm-4{font-size:.95em}
+  .wordmark .wm-5{font-size:1.04em}
   h1.name{
     white-space:nowrap;
     font-size:clamp(54px,8.2vw,108px);line-height:1.12;margin:22px 0 0;color:var(--ink);
@@ -589,11 +578,6 @@
   .footer-nav a:hover{background:var(--menu-btn-bg-hover)}
   .footer-legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--menu-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.8}
 
-  #ripple-canvas{
-    position:fixed;inset:0;width:100%;height:100%;
-    pointer-events:none;z-index:90;
-  }
-
   /* ===== Slideshow (between the big name and the profile) ===== */
   header{transition:background .35s,border-color .35s}
   /* The page opens with the big name under the fixed header, then the
@@ -795,7 +779,6 @@
     /* 大きな水玉の上でも文字ロゴが読めるよう、白っぽい暈しを薄く入れる */
     text-shadow:0 0 26px rgba(248,253,255,.95),0 0 10px rgba(248,253,255,.9);
   }
-  .opening-name .wm-wave{filter:drop-shadow(0 0 6px rgba(248,253,255,.95))}
   .opening-roman{
     margin:20px 0 0;font-size:11.5px;color:var(--ink-3);
     text-shadow:0 0 14px rgba(248,253,255,.95),0 0 6px rgba(248,253,255,.9);
@@ -837,7 +820,7 @@
      終わるとこの要素ごと取り除かれます。 -->
 <div id="opening" aria-hidden="true">
   <div class="opening-name-wrap">
-    <p class="opening-name"><span class="wordmark"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span><span class="wm-dew wm-dew-1"></span><span class="wm-dew wm-dew-2"></span><svg class="wm-wave" viewBox="0 0 520 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 4, 130 26, 196 15 S 330 4, 396 15 S 486 24, 516 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
+    <p class="opening-name"><span class="wordmark"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span></span></p>
     <p class="opening-roman latin">Uno Otsuyu — Illustrator</p>
   </div>
 </div>
@@ -905,8 +888,6 @@
   </defs>
 </svg>
 
-<canvas id="ripple-canvas" aria-hidden="true"></canvas>
-
 <header id="site-header">
   <div class="header-in">
     <a class="brand" href="#top" aria-label="うのおつゆ トップへ">
@@ -962,7 +943,7 @@
     <div class="hero-intro">
     <div class="wrap">
       <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
-      <h1 class="name" aria-label="うのおつゆ"><span class="wordmark" aria-hidden="true"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span><span class="wm-dew wm-dew-1"></span><span class="wm-dew wm-dew-2"></span><svg class="wm-wave" viewBox="0 0 520 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 4, 130 26, 196 15 S 330 4, 396 15 S 486 24, 516 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
+      <h1 class="name" aria-label="うのおつゆ"><span class="wordmark" aria-hidden="true"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span></span></h1>
       <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
     </div>
 
@@ -2185,135 +2166,6 @@
     link.remove();
   });
 
-  /* Tap / click water ripple */
-  var rippleCanvas = document.getElementById("ripple-canvas");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (rippleCanvas && !reduceMotion.matches) {
-    var rctx = rippleCanvas.getContext("2d");
-    var ripples = [];
-    var rippleRunning = false;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function sizeRippleCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      rippleCanvas.width = Math.round(window.innerWidth * dpr);
-      rippleCanvas.height = Math.round(window.innerHeight * dpr);
-    }
-    sizeRippleCanvas();
-    window.addEventListener("resize", sizeRippleCanvas, { passive: true });
-
-    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-
-    function drawRipples(now) {
-      rctx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
-      /* 背景はライト／ダークとも白っぽい青なので、波紋の色も共通にする */
-      var base = "43,155,224";
-      var highlight = "255,255,255";
-
-      ripples = ripples.filter(function(r) { return now - r.start < 1700; });
-
-      ripples.forEach(function(r) {
-        var elapsed = now - r.start;
-
-        /* Soft pool of light where the drop lands */
-        var poolP = Math.min(elapsed / 900, 1);
-        if (poolP < 1) {
-          var poolR = easeOutCubic(poolP) * r.maxR * 0.72 * dpr;
-          var grad = rctx.createRadialGradient(r.x * dpr, r.y * dpr, 0, r.x * dpr, r.y * dpr, Math.max(poolR, 1));
-          grad.addColorStop(0, "rgba(" + base + "," + (0.13 * (1 - poolP) * r.strength) + ")");
-          grad.addColorStop(1, "rgba(" + base + ",0)");
-          rctx.fillStyle = grad;
-          rctx.beginPath();
-          rctx.arc(r.x * dpr, r.y * dpr, Math.max(poolR, 1), 0, Math.PI * 2);
-          rctx.fill();
-        }
-
-        /* Concentric rings, each trailing the one before it */
-        for (var i = 0; i < 4; i++) {
-          var p = (elapsed - i * 150) / 1350;
-          if (p <= 0 || p >= 1) continue;
-          var radius = easeOutCubic(p) * r.maxR * (1 - i * 0.07) * dpr;
-          var alpha = Math.pow(1 - p, 1.6) * (0.55 - i * 0.1) * r.strength;
-          if (alpha <= 0.003) continue;
-
-          rctx.beginPath();
-          rctx.arc(r.x * dpr, r.y * dpr, radius, 0, Math.PI * 2);
-          rctx.strokeStyle = "rgba(" + base + "," + alpha + ")";
-          rctx.lineWidth = (2.4 * (1 - p) + 0.6) * dpr;
-          rctx.stroke();
-
-          /* Thin bright edge just inside the main ring, like light on water */
-          if (radius > 6 * dpr) {
-            rctx.beginPath();
-            rctx.arc(r.x * dpr, r.y * dpr, radius - 3.5 * dpr, 0, Math.PI * 2);
-            rctx.strokeStyle = "rgba(" + highlight + "," + (alpha * 0.55) + ")";
-            rctx.lineWidth = 1 * dpr;
-            rctx.stroke();
-          }
-        }
-
-        /* The droplet itself, briefly */
-        if (elapsed < 320) {
-          var dropP = elapsed / 320;
-          rctx.beginPath();
-          rctx.arc(r.x * dpr, r.y * dpr, (2 + dropP * 5) * dpr, 0, Math.PI * 2);
-          rctx.fillStyle = "rgba(" + base + "," + (0.5 * (1 - dropP) * r.strength) + ")";
-          rctx.fill();
-        }
-      });
-
-      if (ripples.length) {
-        window.requestAnimationFrame(drawRipples);
-      } else {
-        rippleRunning = false;
-        rctx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
-      }
-    }
-
-    function spawnRipple(x, y, strength) {
-      ripples.push({
-        x: x,
-        y: y,
-        start: performance.now(),
-        maxR: (150 + Math.random() * 70) * strength,
-        strength: strength
-      });
-      if (ripples.length > 24) ripples.splice(0, ripples.length - 24);
-      if (!rippleRunning) {
-        rippleRunning = true;
-        window.requestAnimationFrame(drawRipples);
-      }
-    }
-
-    /* Ripple only on a click / tap: press and release in (about) the same
-       spot. Sliding to scroll or dragging never spawns one. */
-    var presses = {};
-    var TAP_SLOP = 12; /* px of movement still counted as a tap */
-
-    window.addEventListener("pointerdown", function(ev) {
-      presses[ev.pointerId] = { x: ev.clientX, y: ev.clientY, moved: false };
-    }, { passive: true });
-
-    window.addEventListener("pointermove", function(ev) {
-      var press = presses[ev.pointerId];
-      if (!press || press.moved) return;
-      var dx = ev.clientX - press.x, dy = ev.clientY - press.y;
-      if (dx * dx + dy * dy > TAP_SLOP * TAP_SLOP) press.moved = true;
-    }, { passive: true });
-
-    window.addEventListener("pointerup", function(ev) {
-      var press = presses[ev.pointerId];
-      delete presses[ev.pointerId];
-      if (!press || press.moved) return;
-      var dx = ev.clientX - press.x, dy = ev.clientY - press.y;
-      if (dx * dx + dy * dy > TAP_SLOP * TAP_SLOP) return;
-      spawnRipple(ev.clientX, ev.clientY, 1);
-    }, { passive: true });
-
-    window.addEventListener("pointercancel", function(ev) {
-      delete presses[ev.pointerId];
-    }, { passive: true });
-  }
 })();
 </script>
 </body>
