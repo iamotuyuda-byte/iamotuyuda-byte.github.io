@@ -24,13 +24,13 @@
     --sky:#8fd4f7;
     --sky-soft:#e3f5fe;
     --mist:#b7e6fc;
-    --pastel:#a9def8;          /* 帯・フッターなどの大きな面 */
+    --pastel:#bde7fa;          /* 帯・フッターなどの大きな面（白っぽい薄い青） */
     --pastel-ink:#12364f;      /* パステルの上の文字 */
     --on-accent:#0f3550;       /* accent / sky の上の文字 */
-    --stage-bg:linear-gradient(180deg,#d9f3fe,#a9def8);
+    --stage-bg:linear-gradient(180deg,#e6f7fe,#bde7fa);
     --header-bg:rgba(248,253,255,.88);
-    --menu-bg-1:#d9f3fe;
-    --menu-bg-2:#a9def8;
+    --menu-bg-1:#e6f7fe;
+    --menu-bg-2:#bde7fa;
     --menu-ink:#173d57;
     --menu-sub:#2f5a78;
     --menu-line:rgba(23,61,87,.22);
@@ -41,34 +41,36 @@
     --shadow:0 24px 60px -28px rgba(20,90,130,.32);
     --slideshow-h:calc(100svh - 64px);  /* stage fills the screen under the fixed header; see .slideshow */
   }
+  /* ダークモードでも黒っぽくせず、ライトと同じ白っぽいパステルブルー基調。
+     ほんの少しだけ青みを深めて、文字は濃い青のまま読みやすくする。 */
   @media (prefers-color-scheme: dark){
     :root{
-      --paper:#0f2a3f;
-      --paper-2:#173a54;
-      --ink:#eaf7ff;
-      --ink-2:#bfe3f7;
-      --ink-3:#8fc3e2;
-      --line:#26506e;
-      --accent:#5fc0f0;
-      --accent-deep:#a8dcf7;
-      --accent-soft:#1d4a68;
-      --sky:#7fd0fa;
-      --sky-soft:#173f5c;
-      --mist:#2a5f83;
-      --pastel:#1c4f70;
-      --pastel-ink:#eaf7ff;
-      --stage-bg:linear-gradient(180deg,#173f5c,#0f2a3f);
-      --header-bg:rgba(15,42,63,.88);
-      --menu-bg-1:#1a4a6b;
-      --menu-bg-2:#123a56;
-      --menu-ink:#eaf7ff;
-      --menu-sub:#a8dcf7;
-      --menu-line:rgba(234,247,255,.24);
-      --menu-hover:#ffffff;
-      --menu-btn-bg:rgba(234,247,255,.12);
-      --menu-btn-bg-hover:rgba(234,247,255,.22);
-      --menu-btn-border:rgba(234,247,255,.5);
-      --shadow:0 24px 60px -28px rgba(0,0,0,.55);
+      --paper:#eef8fe;
+      --paper-2:#dff2fc;
+      --ink:#143a54;
+      --ink-2:#38607e;
+      --ink-3:#4a7494;
+      --line:#b9def3;
+      --accent:#2b9be0;
+      --accent-deep:#126ca3;
+      --accent-soft:#cdeffd;
+      --sky:#7fcdf5;
+      --sky-soft:#d9f2fd;
+      --mist:#a5dbf8;
+      --pastel:#a9def8;
+      --pastel-ink:#12364f;
+      --stage-bg:linear-gradient(180deg,#d9f3fe,#a9def8);
+      --header-bg:rgba(238,248,254,.9);
+      --menu-bg-1:#d9f3fe;
+      --menu-bg-2:#a9def8;
+      --menu-ink:#143a54;
+      --menu-sub:#2c5878;
+      --menu-line:rgba(20,58,84,.22);
+      --menu-hover:#0c5d8f;
+      --menu-btn-bg:rgba(255,255,255,.45);
+      --menu-btn-bg-hover:rgba(255,255,255,.72);
+      --menu-btn-border:rgba(20,58,84,.35);
+      --shadow:0 24px 60px -28px rgba(20,90,130,.32);
     }
   }
   *{box-sizing:border-box}
@@ -1852,9 +1854,9 @@
 
     function drawRipples(now) {
       rctx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
-      var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var base = dark ? "95,192,240" : "43,155,224";
-      var highlight = dark ? "234,247,255" : "255,255,255";
+      /* 背景はライト／ダークとも白っぽい青なので、波紋の色も共通にする */
+      var base = "43,155,224";
+      var highlight = "255,255,255";
 
       ripples = ripples.filter(function(r) { return now - r.start < 1700; });
 
