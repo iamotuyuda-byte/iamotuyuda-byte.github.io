@@ -9,7 +9,7 @@
 <meta name="description" content="イラストレーター「うのおつゆ」のホームページ。作品、プロフィール、ご依頼について。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Kaisei+Decol:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --paper:#f8fdff;
@@ -273,35 +273,15 @@
   .hero-status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;background:var(--paper)}
   .hero-status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,155,224,.45)}70%{box-shadow:0 0 0 9px rgba(43,155,224,0)}100%{box-shadow:0 0 0 0 rgba(43,155,224,0)}}
-  /* ===== 文字ロゴ「うのおつゆ」 =====
-     マーク（輪と丸）とは別に、名前そのものをロゴとして組む。
-     装飾明朝の仮名をまっすぐなベースラインにきつく詰めて置き、
-     文字ごとに大きさだけを少し変え、「の」を青にして、左下に
-     短い直線のバーを添えた文字だけのロゴ。水っぽい装飾
-     （波線・露の丸・後ろの丸）は付けない。冒頭アニメーションの
-     真ん中とトップの大きな名前で共通して使う。 */
-  .wordmark{
-    position:relative;display:inline-block;
-    font-family:"Kaisei Decol","Zen Old Mincho",serif;font-weight:700;
-    color:var(--ink);line-height:1;letter-spacing:0;white-space:nowrap;
-    padding:.06em .02em .24em 0;
-  }
-  /* 左下の短い直線バー */
-  .wordmark::after{
-    content:"";position:absolute;left:.05em;bottom:.02em;
-    width:1.15em;height:.075em;border-radius:999px;
-    background:var(--accent);
-  }
-  .wordmark .wm-ch{display:inline-block}
-  .wordmark .wm-ch + .wm-ch{margin-left:-.06em}
-  .wordmark .wm-1{font-size:.98em}
-  .wordmark .wm-2{font-size:1.06em;color:var(--accent-deep)}
-  .wordmark .wm-3{font-size:1em}
-  .wordmark .wm-4{font-size:.95em}
-  .wordmark .wm-5{font-size:1.04em}
+  /* 大きな名前「うのおつゆ」：最初の明朝体のまま、装飾は付けない */
   h1.name{
-    white-space:nowrap;
+    font-family:"Zen Old Mincho",serif;font-weight:900;
+    white-space:nowrap;letter-spacing:.06em;
     font-size:clamp(54px,8.2vw,108px);line-height:1.12;margin:22px 0 0;color:var(--ink);
+  }
+  h1.name .dot,.opening-name .dot{
+    display:inline-block;width:.22em;height:.22em;border-radius:50%;
+    background:var(--accent);margin-left:.12em;
   }
   .name-roman{margin-top:10px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:16px}
   .name-roman::after{content:"";height:1px;background:var(--line);flex:1;max-width:180px}
@@ -489,6 +469,60 @@
   .about-visual .av-dot{position:absolute;right:13%;bottom:15%;width:34%;aspect-ratio:1;background:var(--accent);border-radius:50%}
   .about-visual .av-sky{position:absolute;left:8%;bottom:10%;width:14%;aspect-ratio:1;background:var(--sky);border-radius:50%}
   .about-visual .av-label{position:absolute;left:24px;bottom:22px;font-family:"Archivo",sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+
+  /* サークル「小露屋」ロゴ案：プロフィールの下に4案を並べる。
+     白っぽい薄い青の面に濃い青の明朝体とベタ塗りの丸だけで構成し、
+     水っぽい装飾は付けない。 */
+  .circle-logo{margin-top:68px}
+  .circle-logo-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .circle-logo-head h3{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(24px,3.4vw,32px);letter-spacing:.1em;line-height:1.3;margin:0}
+  .circle-logo-head p{margin:0;color:var(--ink-2);font-size:13.5px}
+  .circle-logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+  @media (max-width:980px){.circle-logo-grid{grid-template-columns:repeat(2,1fr)}}
+  .logo-card{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}
+  .logo-stage{min-height:204px;display:grid;place-items:center;padding:30px 16px}
+  .logo-card--a .logo-stage{background:var(--sky-soft)}
+  .logo-card--b .logo-stage{background:var(--pastel)}
+  .logo-card--c .logo-stage{background:var(--paper)}
+  .logo-card--d .logo-stage{background:var(--accent-soft)}
+  .logo-card figcaption{padding:16px 18px 18px;border-top:1px solid var(--line);display:grid;gap:2px}
+  .logo-no{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--accent-deep)}
+  .logo-card figcaption strong{font-size:14.5px;font-weight:900;letter-spacing:.06em}
+  .logo-card figcaption span:last-child{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+  /* 案1：横書き明朝。「小」の右の点を露の丸に置き換える */
+  .logo-a{margin:0;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:52px;line-height:1;letter-spacing:.14em;color:var(--ink);white-space:nowrap}
+  .logo-a-sho{position:relative}
+  .logo-a-sho::after{content:"";position:absolute;top:.14em;right:-.04em;width:.17em;height:.17em;border-radius:50%;background:var(--accent)}
+  /* 案2：縦書き＋横の小さな丸 */
+  .logo-b{display:flex;align-items:flex-start;gap:16px}
+  .logo-b-text{margin:0;writing-mode:vertical-rl;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:42px;line-height:1;letter-spacing:.3em;color:var(--pastel-ink)}
+  .logo-b-side{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
+  .logo-b-dot{width:15px;height:15px;border-radius:50%;background:var(--accent)}
+  .logo-b-line{width:1.5px;height:96px;background:var(--accent-deep);opacity:.4}
+  /* 案3：判子風。丸い枠の中に「小」、下に「小露屋」 */
+  .logo-c{display:flex;flex-direction:column;align-items:center;gap:15px}
+  .logo-c-seal{width:94px;height:94px;border:2.5px solid var(--accent-deep);border-radius:50%;background:var(--pastel);display:grid;place-items:center;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:47px;line-height:1;color:var(--pastel-ink)}
+  .logo-c-text{margin:0;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:20px;line-height:1;letter-spacing:.44em;padding-left:.44em;color:var(--ink);white-space:nowrap}
+  /* 案4：水玉3つの下に「小露屋」 */
+  .logo-d{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .logo-d-dots{display:flex;align-items:flex-end;gap:11px}
+  .logo-d-dots i{border-radius:50%;flex:none}
+  .logo-d-dots i:nth-child(1){width:19px;height:19px;background:var(--sky)}
+  .logo-d-dots i:nth-child(2){width:30px;height:30px;background:var(--accent)}
+  .logo-d-dots i:nth-child(3){width:14px;height:14px;background:var(--mist)}
+  .logo-d-text{margin:0;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:36px;line-height:1;letter-spacing:.22em;padding-left:.22em;color:var(--ink);white-space:nowrap}
+  @media (max-width:560px){
+    .circle-logo{margin-top:52px}
+    .circle-logo-grid{gap:10px}
+    .logo-stage{min-height:168px;padding:24px 8px}
+    .logo-a{font-size:38px}
+    .logo-b-text{font-size:34px}
+    .logo-b-line{height:76px}
+    .logo-c-seal{width:76px;height:76px;font-size:38px}
+    .logo-c-text{font-size:17px}
+    .logo-d-text{font-size:28px}
+    .logo-card figcaption{padding:13px 14px 15px}
+  }
 
   .menu-list{border-top:1.5px solid var(--accent-deep)}
   .menu-row{display:grid;grid-template-columns:64px 1fr 1.3fr auto;gap:24px;align-items:center;padding:28px 6px;border-bottom:1px solid var(--line);transition:background .2s}
@@ -774,9 +808,10 @@
     to{opacity:1;transform:none}
   }
   .opening-name{
-    margin:0;
+    margin:0;font-family:"Zen Old Mincho",serif;font-weight:900;
+    letter-spacing:.06em;white-space:nowrap;color:var(--ink);
     font-size:clamp(52px,11vw,104px);line-height:1.15;
-    /* 大きな水玉の上でも文字ロゴが読めるよう、白っぽい暈しを薄く入れる */
+    /* 大きな水玉の上でも名前が読めるよう、白っぽい暈しを薄く入れる */
     text-shadow:0 0 26px rgba(248,253,255,.95),0 0 10px rgba(248,253,255,.9);
   }
   .opening-roman{
@@ -820,7 +855,7 @@
      終わるとこの要素ごと取り除かれます。 -->
 <div id="opening" aria-hidden="true">
   <div class="opening-name-wrap">
-    <p class="opening-name"><span class="wordmark"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span></span></p>
+    <p class="opening-name">うのおつゆ<span class="dot" aria-hidden="true"></span></p>
     <p class="opening-roman latin">Uno Otsuyu — Illustrator</p>
   </div>
 </div>
@@ -943,7 +978,7 @@
     <div class="hero-intro">
     <div class="wrap">
       <span class="hero-status"><i aria-hidden="true"></i>ご依頼のご相談を受け付けています</span>
-      <h1 class="name" aria-label="うのおつゆ"><span class="wordmark" aria-hidden="true"><span class="wm-ch wm-1">う</span><span class="wm-ch wm-2">の</span><span class="wm-ch wm-3">お</span><span class="wm-ch wm-4">つ</span><span class="wm-ch wm-5">ゆ</span></span></h1>
+      <h1 class="name" aria-label="うのおつゆ"><span aria-hidden="true">うのおつゆ<span class="dot"></span></span></h1>
       <p class="name-roman latin">Uno Otsuyu — Illustrator</p>
     </div>
 
@@ -1040,6 +1075,65 @@
             <div class="av-dot"></div>
             <div class="av-sky"></div>
             <span class="av-label">Uno Otsuyu</span>
+          </div>
+        </div>
+
+        <!-- サークル「小露屋」のロゴ案（4案） -->
+        <div class="circle-logo reveal">
+          <div class="circle-logo-head">
+            <h3>サークル「小露屋」ロゴ案</h3>
+            <p>4案を並べています。気に入った案を教えてください。</p>
+          </div>
+          <div class="circle-logo-grid">
+            <figure class="logo-card logo-card--a">
+              <div class="logo-stage">
+                <p class="logo-a" role="img" aria-label="小露屋"><span class="logo-a-sho" aria-hidden="true">小</span><span aria-hidden="true">露屋</span></p>
+              </div>
+              <figcaption>
+                <span class="logo-no">案 1</span>
+                <strong>横書き・明朝</strong>
+                <span>露の丸を「小」の点に見立てた案</span>
+              </figcaption>
+            </figure>
+            <figure class="logo-card logo-card--b">
+              <div class="logo-stage">
+                <div class="logo-b" role="img" aria-label="小露屋">
+                  <p class="logo-b-text" aria-hidden="true">小露屋</p>
+                  <span class="logo-b-side" aria-hidden="true"><i class="logo-b-dot"></i><i class="logo-b-line"></i></span>
+                </div>
+              </div>
+              <figcaption>
+                <span class="logo-no">案 2</span>
+                <strong>縦書き・和風</strong>
+                <span>縦書きの横に小さな丸を添えた案</span>
+              </figcaption>
+            </figure>
+            <figure class="logo-card logo-card--c">
+              <div class="logo-stage">
+                <div class="logo-c" role="img" aria-label="小露屋">
+                  <span class="logo-c-seal" aria-hidden="true">小</span>
+                  <p class="logo-c-text" aria-hidden="true">小露屋</p>
+                </div>
+              </div>
+              <figcaption>
+                <span class="logo-no">案 3</span>
+                <strong>判子風</strong>
+                <span>丸い枠の中に「小」を入れた案</span>
+              </figcaption>
+            </figure>
+            <figure class="logo-card logo-card--d">
+              <div class="logo-stage">
+                <div class="logo-d" role="img" aria-label="小露屋">
+                  <span class="logo-d-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <p class="logo-d-text" aria-hidden="true">小露屋</p>
+                </div>
+              </div>
+              <figcaption>
+                <span class="logo-no">案 4</span>
+                <strong>水玉・シンプル</strong>
+                <span>丸を3つ並べて下に名前を置いた案</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
