@@ -12,57 +12,74 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --paper:#f3f6f8;
-    --paper-2:#e6edf2;
-    --ink:#223140;
-    --ink-2:#4b5d6e;
-    --ink-3:#7d8f9f;
-    --line:#d3dee7;
-    --accent:#5f7f9a;          /* くすんだ青 */
-    --accent-deep:#435e76;
-    --accent-soft:#dbe7f0;
-    --sky:#93aec4;
-    --sky-soft:#e1ebf3;
-    --mist:#c3d2de;
-    --header-bg:rgba(243,246,248,.88);
-    --menu-bg-1:#4f7494;
-    --menu-bg-2:#385a76;
-    --menu-ink:#eef4f9;
-    --menu-sub:#b9cddc;
-    --menu-line:rgba(238,244,249,.2);
-    --shadow:0 24px 60px -28px rgba(34,49,64,.38);
+    --paper:#f8fdff;
+    --paper-2:#e9f7fe;
+    --ink:#173d57;
+    --ink-2:#3f6884;
+    --ink-3:#4f7a99;
+    --line:#c7e6f6;
+    --accent:#2b9be0;          /* 明るいパステルブルー */
+    --accent-deep:#1473ad;     /* 文字・枠線用の濃いめの青（コントラスト確保） */
+    --accent-soft:#d9f2fd;
+    --sky:#8fd4f7;
+    --sky-soft:#e3f5fe;
+    --mist:#b7e6fc;
+    --pastel:#a9def8;          /* 帯・フッターなどの大きな面 */
+    --pastel-ink:#12364f;      /* パステルの上の文字 */
+    --on-accent:#0f3550;       /* accent / sky の上の文字 */
+    --stage-bg:linear-gradient(180deg,#d9f3fe,#a9def8);
+    --header-bg:rgba(248,253,255,.88);
+    --menu-bg-1:#d9f3fe;
+    --menu-bg-2:#a9def8;
+    --menu-ink:#173d57;
+    --menu-sub:#2f5a78;
+    --menu-line:rgba(23,61,87,.22);
+    --menu-hover:#0c5d8f;
+    --menu-btn-bg:rgba(255,255,255,.45);
+    --menu-btn-bg-hover:rgba(255,255,255,.72);
+    --menu-btn-border:rgba(23,61,87,.35);
+    --shadow:0 24px 60px -28px rgba(20,90,130,.32);
     --slideshow-h:calc(100svh - 64px);  /* stage fills the screen under the fixed header; see .slideshow */
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --paper:#141d26;
-      --paper-2:#1c2936;
-      --ink:#e8eff5;
-      --ink-2:#b9c9d7;
-      --ink-3:#8599ab;
-      --line:#2b3c4d;
-      --accent:#8fb0c9;
-      --accent-deep:#a9c4da;
-      --accent-soft:#24394d;
-      --sky:#7fa3bd;
-      --sky-soft:#1f3347;
-      --mist:#355066;
-      --header-bg:rgba(20,29,38,.88);
-      --menu-bg-1:#2e506e;
-      --menu-bg-2:#1e3a53;
-      --menu-sub:#9db4c6;
-      --shadow:0 24px 60px -28px rgba(0,0,0,.7);
+      --paper:#0f2a3f;
+      --paper-2:#173a54;
+      --ink:#eaf7ff;
+      --ink-2:#bfe3f7;
+      --ink-3:#8fc3e2;
+      --line:#26506e;
+      --accent:#5fc0f0;
+      --accent-deep:#a8dcf7;
+      --accent-soft:#1d4a68;
+      --sky:#7fd0fa;
+      --sky-soft:#173f5c;
+      --mist:#2a5f83;
+      --pastel:#1c4f70;
+      --pastel-ink:#eaf7ff;
+      --stage-bg:linear-gradient(180deg,#173f5c,#0f2a3f);
+      --header-bg:rgba(15,42,63,.88);
+      --menu-bg-1:#1a4a6b;
+      --menu-bg-2:#123a56;
+      --menu-ink:#eaf7ff;
+      --menu-sub:#a8dcf7;
+      --menu-line:rgba(234,247,255,.24);
+      --menu-hover:#ffffff;
+      --menu-btn-bg:rgba(234,247,255,.12);
+      --menu-btn-bg-hover:rgba(234,247,255,.22);
+      --menu-btn-border:rgba(234,247,255,.5);
+      --shadow:0 24px 60px -28px rgba(0,0,0,.55);
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:#5b7a94;color:var(--ink);
+    margin:0;background:var(--pastel);color:var(--ink);
     font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
     line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  ::selection{background:var(--accent);color:#fff}
+  ::selection{background:var(--sky);color:var(--on-accent)}
   a{color:inherit;text-decoration:none}
   button{font:inherit;cursor:pointer}
   .latin{font-family:"Archivo",sans-serif;letter-spacing:.28em;text-transform:uppercase}
@@ -85,9 +102,9 @@
   nav.main{display:flex;align-items:center;gap:6px}
   nav.main a{padding:10px 13px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ink-2);border-radius:999px;transition:color .2s,background .2s;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
   nav.main a:hover{color:var(--ink);background:var(--paper-2)}
-  nav.main a.cta{background:var(--accent-deep);color:#fff;padding:10px 20px}
+  nav.main a.cta{background:var(--pastel);color:var(--pastel-ink);padding:10px 20px}
   .header-actions{display:flex;align-items:center;gap:12px;flex:none}
-  nav.main a.cta:hover{background:var(--accent);color:#fff}
+  nav.main a.cta:hover{background:var(--sky);color:var(--on-accent)}
   @media (max-width:720px){
     .header-in{padding:0 12px;height:58px;gap:8px}
     .brand{gap:8px}
@@ -123,10 +140,10 @@
   .menu-icon span:nth-child(3){top:12px}
   .menu-btn-label{min-width:3.6em;text-align:center;white-space:nowrap}
   body.menu-open .menu-btn{
-    background:rgba(238,244,249,.1);border-color:rgba(238,244,249,.5);
+    background:var(--menu-btn-bg);border-color:var(--menu-btn-border);
     color:var(--menu-ink);
   }
-  body.menu-open .menu-btn:hover{background:rgba(238,244,249,.2)}
+  body.menu-open .menu-btn:hover{background:var(--menu-btn-bg-hover)}
   body.menu-open .menu-icon span:nth-child(1){transform:translateY(6px) rotate(45deg)}
   body.menu-open .menu-icon span:nth-child(2){opacity:0;transform:scaleX(.4)}
   body.menu-open .menu-icon span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
@@ -136,10 +153,10 @@
     border-bottom-color:transparent;color:var(--menu-ink);
   }
   body.menu-open .brand-mark::before{border-color:var(--menu-ink)}
-  body.menu-open .brand-mark::after{background:var(--sky)}
+  body.menu-open .brand-mark::after{background:var(--accent)}
   body.menu-open .brand-sub{color:var(--menu-sub)}
-  body.menu-open nav.main a.cta{background:var(--menu-ink);color:#2e4559}
-  body.menu-open nav.main a.cta:hover{background:#fff;color:#2e4559}
+  body.menu-open nav.main a.cta{background:#fff;color:#12364f}
+  body.menu-open nav.main a.cta:hover{background:var(--sky-soft);color:#12364f}
   @media (max-width:720px){
     .menu-btn{width:46px;height:46px;padding:0}
     .menu-btn-label{display:none}
@@ -161,12 +178,12 @@
   /* ブランドマークの輪と丸を大きく置いた装飾 */
   .site-menu::before{
     content:"";position:absolute;right:-130px;top:16%;
-    width:500px;height:500px;border:2.5px solid var(--sky);
+    width:500px;height:500px;border:2.5px solid var(--accent);
     border-radius:50%;opacity:.32;pointer-events:none;
   }
   .site-menu::after{
     content:"";position:absolute;right:190px;top:calc(16% + 330px);
-    width:150px;height:150px;background:var(--sky);
+    width:150px;height:150px;background:var(--accent);
     border-radius:50%;opacity:.2;pointer-events:none;
   }
   .site-menu-in{
@@ -182,7 +199,7 @@
   }
   .site-menu-brand .dot{
     display:inline-block;width:.22em;height:.22em;border-radius:50%;
-    background:var(--sky);margin-left:.12em;
+    background:var(--accent);margin-left:.12em;
   }
   .site-menu-roman{margin:14px 0 0;font-size:11px;color:var(--menu-sub)}
   .site-menu-lead{margin:30px 0 0;color:var(--menu-sub);font-size:14.5px;max-width:24em}
@@ -192,7 +209,7 @@
     padding:7px 16px 7px 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;
   }
   .site-menu-status i{
-    width:8px;height:8px;border-radius:50%;background:var(--sky);
+    width:8px;height:8px;border-radius:50%;background:var(--accent);
     flex:none;animation:pulse 2.2s infinite;
   }
   .site-menu-list{list-style:none;margin:0;padding:0}
@@ -210,11 +227,11 @@
     transition:padding-left .25s,color .25s;
   }
   .site-menu-list li:first-child a{border-top:1px solid var(--menu-line)}
-  .site-menu-list a:hover{padding-left:20px;color:#fff}
-  .site-menu-list a:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+  .site-menu-list a:hover{padding-left:20px;color:var(--menu-hover)}
+  .site-menu-list a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .site-menu-no{
     font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:700;
-    letter-spacing:.26em;color:var(--sky);
+    letter-spacing:.26em;color:var(--accent-deep);
   }
   .site-menu-ja{
     font-family:"Zen Old Mincho",serif;font-weight:700;
@@ -250,7 +267,7 @@
   .hero{position:relative;padding:158px 0 0;overflow:hidden;background:linear-gradient(180deg,var(--sky-soft) 0%,var(--paper) 72%)}
   .hero-status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;background:var(--paper)}
   .hero-status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,127,154,.45)}70%{box-shadow:0 0 0 9px rgba(95,127,154,0)}100%{box-shadow:0 0 0 0 rgba(95,127,154,0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,155,224,.45)}70%{box-shadow:0 0 0 9px rgba(43,155,224,0)}100%{box-shadow:0 0 0 0 rgba(43,155,224,0)}}
   h1.name{
     font-family:"Zen Old Mincho",serif;font-weight:900;white-space:nowrap;
     font-size:clamp(54px,8.2vw,108px);line-height:1.12;letter-spacing:.03em;margin:26px 0 0;color:var(--ink);
@@ -265,8 +282,8 @@
   }
   .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 30px;border-radius:999px;font-weight:900;letter-spacing:.1em;font-size:14.5px;border:1.5px solid var(--accent-deep);transition:transform .2s,background .2s,color .2s,border-color .2s}
   .btn:hover{transform:translateY(-2px)}
-  .btn-solid{background:var(--accent-deep);color:#fff}
-  .btn-solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-solid{background:var(--pastel);color:var(--pastel-ink)}
+  .btn-solid:hover{background:var(--sky);border-color:var(--sky);color:var(--on-accent)}
   .btn-ghost{background:transparent;color:var(--ink)}
   .btn-ghost:hover{background:var(--paper-2)}
   .btn .arr{transition:transform .2s}
@@ -275,10 +292,10 @@
     .hero{padding-top:118px}
   }
 
-  .marquee{margin-top:84px;background:var(--accent-deep);color:#eef4f9;overflow:hidden;padding:15px 0;transform:rotate(-1.1deg) scale(1.02)}
+  .marquee{margin-top:84px;background:var(--pastel);color:var(--pastel-ink);overflow:hidden;padding:15px 0;transform:rotate(-1.1deg) scale(1.02)}
   .marquee-track{display:flex;gap:0;width:max-content;animation:marquee 30s linear infinite}
   .marquee span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:"Archivo",sans-serif;font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
-  .marquee i{width:8px;height:8px;border-radius:50%;background:var(--sky);flex:none}
+  .marquee i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
   @keyframes marquee{to{transform:translateX(-50%)}}
   @media (max-width:640px){.marquee{margin-top:56px}}
 
@@ -288,7 +305,7 @@
   .sec-title{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
   .sec-sub{display:inline-flex;align-items:center;gap:12px;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:clamp(17px,2.6vw,23px);letter-spacing:.14em;color:var(--accent-deep)}
   .sec-sub::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
-  .sec-no{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:700}
+  .sec-no{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.3em;color:var(--accent-deep);font-weight:700}
   h2{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0;letter-spacing:.06em}
   .sec-en{font-size:11px;color:var(--ink-3)}
   .sec-note{color:var(--ink-2);font-size:14px;max-width:26em;margin:0}
@@ -298,7 +315,7 @@
   .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
   .filter-btn{min-height:42px;padding:9px 22px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);font-weight:700;font-size:13.5px;letter-spacing:.08em;transition:all .2s}
   .filter-btn:hover{border-color:var(--accent);color:var(--ink)}
-  .filter-btn.active{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+  .filter-btn.active{background:var(--pastel);border-color:var(--accent);color:var(--pastel-ink)}
   .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media (max-width:900px){.works-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
   .plate{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);transition:transform .3s,box-shadow .3s,opacity .3s}
@@ -312,18 +329,18 @@
   .plate-body{padding:18px 20px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .plate-body h3{margin:0;font-size:16px;font-weight:900;letter-spacing:.06em}
   .plate-body p{margin:3px 0 0;font-size:12.5px;color:var(--ink-3)}
-  .plate-cat{font-size:10px;color:var(--accent);font-weight:700;flex:none}
+  .plate-cat{font-size:10px;color:var(--accent-deep);font-weight:700;flex:none}
   @media (max-width:640px){
     .plate-body{flex-direction:column;gap:3px;padding:15px 16px 17px}
     .plate-cat{order:-1}
     .plate-body h3{font-size:15px}
   }
   .pw1{background:var(--sky-soft);color:var(--ink)} .pw1 .s1{width:78%;aspect-ratio:1;border:3px solid var(--accent-deep);right:-24%;top:9%} .pw1 .s2{width:30%;aspect-ratio:1;background:var(--accent);left:12%;bottom:16%}
-  .pw2{background:var(--accent-deep);color:#eef4f9} .pw2 .s1{width:88%;aspect-ratio:1;background:var(--accent);left:-30%;bottom:-34%} .pw2 .s2{width:34%;aspect-ratio:1;border:3px solid #eef4f9;right:13%;top:13%}
+  .pw2{background:var(--pastel);color:var(--pastel-ink)} .pw2 .s1{width:88%;aspect-ratio:1;background:var(--accent);left:-30%;bottom:-34%} .pw2 .s2{width:34%;aspect-ratio:1;border:3px solid var(--accent-deep);right:13%;top:13%}
   .pw3{background:var(--accent-soft);color:var(--ink)} .pw3 .s1{width:64%;aspect-ratio:1;background:var(--sky);right:8%;top:12%} .pw3 .s2{width:52%;aspect-ratio:1;border:3px solid var(--accent-deep);left:-14%;bottom:6%}
   .pw4{background:var(--mist);color:var(--ink)} .pw4 .s1{width:70%;aspect-ratio:1;border:3px solid var(--accent);left:15%;top:10%} .pw4 .s2{width:22%;aspect-ratio:1;background:var(--accent-deep);right:16%;bottom:18%}
   .pw5{background:var(--paper-2);color:var(--ink)} .pw5 .s1{width:96%;aspect-ratio:1;background:var(--sky);right:-38%;bottom:-30%;opacity:.8} .pw5 .s2{width:40%;aspect-ratio:1;border:3px solid var(--accent-deep);left:11%;top:11%}
-  .pw6{background:var(--accent);color:#fff} .pw6 .s1{width:66%;aspect-ratio:1;border:3px solid #fff;right:-16%;top:-12%} .pw6 .s2{width:34%;aspect-ratio:1;background:var(--accent-deep);left:13%;bottom:15%}
+  .pw6{background:var(--accent);color:var(--on-accent)} .pw6 .s1{width:66%;aspect-ratio:1;border:3px solid #fff;right:-16%;top:-12%} .pw6 .s2{width:34%;aspect-ratio:1;background:var(--pastel);left:13%;bottom:15%}
   .works-foot{margin-top:26px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:12px}
   .works-foot::before{content:"";width:34px;height:1px;background:var(--line)}
 
@@ -340,11 +357,11 @@
   .news-banner:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .news-banner-icon{
     display:flex;align-items:center;justify-content:center;
-    background:var(--accent-deep);color:#eef4f9;
+    background:var(--pastel);color:var(--pastel-ink);
   }
   .news-banner-icon svg{width:72px;height:72px}
-  .news-banner[data-info="melonbooks"] .news-banner-icon{background:var(--sky);color:#223140}
-  .news-banner[data-info="goods"] .news-banner-icon{background:var(--accent);color:#fff}
+  .news-banner[data-info="melonbooks"] .news-banner-icon{background:var(--sky);color:var(--on-accent)}
+  .news-banner[data-info="goods"] .news-banner-icon{background:var(--accent);color:var(--on-accent)}
   .news-banner-main{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:20px 26px;min-width:0}
   .news-banner-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .news-date{font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink-3);white-space:nowrap}
@@ -359,7 +376,7 @@
     display:flex;align-items:center;justify-content:center;font-size:18px;
     transition:background .2s,color .2s,transform .2s;
   }
-  .news-banner:hover .news-arrow,.news-banner:focus-visible .news-arrow{background:var(--accent-deep);color:#fff;transform:translateX(4px)}
+  .news-banner:hover .news-arrow,.news-banner:focus-visible .news-arrow{background:var(--pastel);color:var(--pastel-ink);transform:translateX(4px)}
   @media (max-width:640px){
     .news-banners{gap:12px}
     .news-banner{grid-template-columns:88px 1fr auto;min-height:108px}
@@ -386,16 +403,16 @@
     font-weight:900;font-size:13.5px;letter-spacing:.1em;color:var(--ink);
     transition:background .2s,color .2s;margin-bottom:36px;
   }
-  .info-back:hover{background:var(--accent-deep);color:#fff}
+  .info-back:hover{background:var(--pastel);color:var(--pastel-ink)}
   .info-detail[hidden]{display:none}
   .info-hero{
     display:grid;grid-template-columns:196px 1fr;align-items:stretch;
     border:1.5px solid var(--line);background:var(--paper-2);margin-bottom:44px;
   }
-  .info-hero-icon{display:flex;align-items:center;justify-content:center;background:var(--accent-deep);color:#eef4f9;min-height:196px}
+  .info-hero-icon{display:flex;align-items:center;justify-content:center;background:var(--pastel);color:var(--pastel-ink);min-height:196px}
   .info-hero-icon svg{width:104px;height:104px}
-  .info-detail[data-info="melonbooks"] .info-hero-icon{background:var(--sky);color:#223140}
-  .info-detail[data-info="goods"] .info-hero-icon{background:var(--accent);color:#fff}
+  .info-detail[data-info="melonbooks"] .info-hero-icon{background:var(--sky);color:var(--on-accent)}
+  .info-detail[data-info="goods"] .info-hero-icon{background:var(--accent);color:var(--on-accent)}
   .info-hero-main{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:30px 36px;min-width:0}
   .info-hero-main h2{font-size:clamp(28px,4.6vw,44px)}
   .info-hero-main h2:focus{outline:none}
@@ -446,7 +463,7 @@
   .menu-list{border-top:1.5px solid var(--accent-deep)}
   .menu-row{display:grid;grid-template-columns:64px 1fr 1.3fr auto;gap:24px;align-items:center;padding:28px 6px;border-bottom:1px solid var(--line);transition:background .2s}
   .menu-row:hover{background:var(--paper-2)}
-  .menu-row .idx{font-family:"Archivo",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+  .menu-row .idx{font-family:"Archivo",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--accent-deep);font-weight:700}
   .menu-row h3{margin:0;font-size:19px;font-weight:900;letter-spacing:.06em}
   .menu-row p{margin:0;color:var(--ink-2);font-size:13.5px}
   .menu-row .price{font-size:12.5px;font-weight:900;letter-spacing:.1em;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px}
@@ -483,7 +500,7 @@
   @media (max-width:560px){form.inquiry{padding:24px 20px}}
   .field{margin-bottom:22px}
   .field label,.field .label{display:block;font-size:12px;font-weight:900;letter-spacing:.16em;margin-bottom:9px}
-  .field label .req{color:var(--accent)}
+  .field label .req{color:var(--accent-deep)}
   .field input[type="text"],.field textarea{
     width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
     color:var(--ink);padding:13px 16px;font:inherit;font-size:14.5px;min-height:50px;
@@ -507,16 +524,15 @@
   .link-row p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
   .link-state{margin-left:auto;font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--ink-3);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;white-space:nowrap}
 
-  footer{margin-top:120px;background:var(--accent-deep);color:#eef4f9;padding:64px 0 44px}
-  @media (prefers-color-scheme:dark){footer{background:#0f1822;color:#e8eff5}}
+  footer{margin-top:120px;background:var(--pastel);color:var(--pastel-ink);padding:64px 0 44px}
   .footer-in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
   .footer-name{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:34px;letter-spacing:.08em;line-height:1.2;margin:0}
-  .footer-name .dot{color:var(--sky);font-size:.55em;margin-left:.12em}
+  .footer-name .dot{color:var(--accent-deep);font-size:.55em;margin-left:.12em}
   .footer-sub{font-size:11px;letter-spacing:.3em;opacity:.65;margin-top:8px}
   .footer-nav{display:flex;gap:8px;flex-wrap:wrap}
   .footer-nav a{padding:10px 14px;font-size:13px;font-weight:700;letter-spacing:.1em;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;transition:background .2s}
-  .footer-nav a:hover{background:rgba(255,255,255,.14)}
-  .footer-legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.8}
+  .footer-nav a:hover{background:var(--menu-btn-bg-hover)}
+  .footer-legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--menu-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.8}
 
   #ripple-canvas{
     position:fixed;inset:0;width:100%;height:100%;
@@ -532,39 +548,36 @@
 
   main{display:block;margin:0;padding:0}
   .slideshow{
-    position:relative;margin:0;padding:0;width:100%;
-    /* One single sheet: the slideshow and the content below it scroll
-       together in normal flow — nothing sticks or slides over it.
-       No margin around the picture at all: the panel is as large as
-       it can be while the front picture still fits whole (never
-       cropped), so it touches the screen edges — left and right on
-       tall narrow screens, top and bottom on wide screens — with a
-       gap of background before the next picture wraps around the
-       cylinder. On wide screens the height is the limit and the
-       stage is exactly one screen tall; on tall narrow screens the
-       width is the limit, so the stage ends right at the picture's
-       bottom edge and the sheet below follows immediately. */
+    /* z-index:0 keeps the slides' own stacking inside the stage, so
+       the full-screen menu (z-index:70) always covers the pictures */
+    position:relative;z-index:0;margin:0;padding:0;width:100%;
+    /* Flat slideshow: the pictures sit side by side on one plane and
+       slide horizontally. One single sheet: the slideshow and the
+       content below it scroll together in normal flow. The front
+       panel is as large as it can be while the picture still fits
+       whole (never cropped) — it touches the left/right edges on
+       tall narrow screens and the top/bottom on wide screens, where
+       the neighbouring pictures peek in from the sides over the
+       pastel background. */
     --panel-w:min(100vw,calc(var(--slideshow-h)*.7069));
     height:min(100vh,calc(var(--panel-w)*1.4146));
     height:min(var(--slideshow-h),calc(var(--panel-w)*1.4146));
     overflow:hidden;
-    background:#5b7a94;
+    background:var(--stage-bg);
   }
   .slideshow-inner{position:absolute;inset:0}
   .slide-viewport{
     position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab;
-    perspective:1350px;perspective-origin:50% 44%;
   }
   .slide-viewport.dragging{cursor:grabbing}
-  .slide-track{position:absolute;inset:0;transform-style:preserve-3d}
+  .slide-track{position:absolute;inset:0}
   .slide{
     position:absolute;left:50%;top:50%;
     width:var(--panel-w);aspect-ratio:1240/1754;
-    overflow:hidden;background:#fff;border-radius:0;
+    overflow:hidden;background:var(--sky-soft);border-radius:0;
     border:none;
     box-shadow:none;
     user-select:none;-webkit-user-select:none;
-    backface-visibility:hidden;-webkit-backface-visibility:hidden;
     will-change:transform,opacity;
   }
   /* Blurred copy of the same artwork fills the panel when the picture
@@ -578,31 +591,18 @@
     position:relative;display:block;width:100%;height:100%;
     object-fit:contain;pointer-events:none;-webkit-user-drag:none;
   }
-  /* Curved-surface shading: panels darken toward the edge that wraps
-     around the cylinder, with a soft sheen near the front. The
-     strengths are set from JS as each panel moves. */
-  .slide::after{
-    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-    background:linear-gradient(90deg,
-      rgba(34,49,64,var(--shade-l,0)) 0%,
-      rgba(34,49,64,0) 42%,
-      rgba(255,255,255,var(--sheen,0)) 62%,
-      rgba(34,49,64,var(--shade-r,0)) 100%);
-  }
-  .slideshow-scrim{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
-  .slideshow-scrim.top{top:0;height:92px;background:linear-gradient(180deg,rgba(51,78,99,.3),rgba(51,78,99,0))}
-  .slideshow-scrim.bottom{display:none}
+  .slideshow-scrim{display:none}
 
   .slide-arrow{
-    position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-    width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
-    background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    color:#fff;display:flex;align-items:center;justify-content:center;
+    position:absolute;top:50%;transform:translateY(-50%);z-index:110;
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(20,115,173,.4);box-shadow:0 6px 18px -8px rgba(20,90,130,.45);
+    background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:#12364f;display:flex;align-items:center;justify-content:center;
     transition:background .2s,color .2s,transform .2s;
   }
-  .slide-arrow:hover{background:#fff;color:#334e63}
-  .slide-arrow.prev{left:max(22px,calc(50% - var(--panel-w)*1.34))}
-  .slide-arrow.next{right:max(22px,calc(50% - var(--panel-w)*1.34))}
+  .slide-arrow:hover{background:#fff;color:#1473ad}
+  .slide-arrow.prev{left:22px}
+  .slide-arrow.next{right:22px}
   .slide-arrow svg{width:20px;height:20px}
   @media (max-width:900px){.slide-arrow{display:none}}
 
@@ -642,7 +642,7 @@
     transform:translateY(calc(-1 * clamp(18px,1.8vw,28px))) rotate(1.6deg);
     display:flex;align-items:center;overflow:hidden;
     /* .marquee と同じ無地・不透明の色（下の絵やページは透けない） */
-    background:var(--accent-deep);color:#eef4f9;
+    background:var(--pastel);color:var(--pastel-ink);
   }
   /* テープの文字：同じ並びを2組つないで横へ流し、継ぎ目なくループさせる */
   .seam-tape-track{
@@ -658,7 +658,7 @@
   }
   .seam-tape i{
     width:8px;height:8px;border-radius:50%;flex:none;
-    background:var(--sky);
+    background:var(--accent);
   }
   @keyframes seam-tape-scroll{to{transform:translateX(-50%)}}
   @media (max-width:640px){
@@ -796,7 +796,7 @@
       </div>
     </div>
   </div>
-  <!-- スライドショー（円柱カルーセル）：絵を差し替えるときは assets/slide-1.jpg 〜 slide-3.jpg を
+  <!-- スライドショー（平面）：絵を差し替えるときは assets/slide-1.jpg 〜 slide-3.jpg を
        同じ名前のファイルで置き換えるだけです。枚数を増やすときは下の .slide を
        1ブロック複製して、画像のパスと --slide-bg を新しい絵に変えてください
        ）。 -->
@@ -1043,7 +1043,7 @@
           </div>
 
           <div class="field">
-            <span class="label">ご依頼の種類 <span style="color:var(--accent)">*</span></span>
+            <span class="label">ご依頼の種類 <span style="color:var(--accent-deep)">*</span></span>
             <div class="radio-row">
               <label class="radio-card">
                 <input type="radio" name="category" value="イラスト制作" checked />
@@ -1329,24 +1329,23 @@
   var updateAutoplay = function(){};
 
   if (slideshow && slideTrack) {
-    /* Cylindrical carousel: panels sit on the surface of an imaginary
-       cylinder. `pos` is a continuous position (1 = one panel step);
-       each panel's offset from the front is wrapped around the circle,
-       then placed with sin/cos so swiping feels like tracing the
-       cylinder's surface as it turns. */
+    /* Flat slideshow: panels sit side by side on one plane. `pos` is
+       a continuous position (1 = one panel step); each panel's offset
+       from the centre is wrapped around the loop and placed with a
+       plain horizontal translation, so swiping slides the row of
+       pictures left and right. */
     var realSlides = Array.prototype.slice.call(slideTrack.children);
     var slideCount = realSlides.length;
-    /* Angle between neighbouring panels and the cylinder radius, per
-       panel width. The radius is deliberately larger than the value
-       that would make panel edges meet ((panelW/2) / tan(step/2)), so
-       a clear gap of background shows between pictures. On narrow
-       screens the front picture fills the width whole and the side
-       pictures wrap around the cylinder past the screen edges,
-       coming into full view as they rotate to the front. */
-    function geometry(viewportW) {
-      if (viewportW <= 640) return { stepDeg: 60, radiusFactor: 1.02 };
-      if (viewportW <= 900) return { stepDeg: 58, radiusFactor: 1.15 };
-      return { stepDeg: 50, radiusFactor: 1.32 };
+    /* Gap of pastel background between neighbouring pictures. On
+       narrow screens the front picture fills the width whole and the
+       side pictures wait just past the screen edges; on wide screens
+       they peek in from the sides. */
+    function slideGap() {
+      var w = slideViewport.clientWidth || window.innerWidth;
+      return Math.min(28, Math.max(14, w * 0.025));
+    }
+    function slideStep() {
+      return (realSlides[0].offsetWidth || 300) + slideGap();
     }
     var pos = 0;
     var targetPos = 0;
@@ -1361,29 +1360,18 @@
       return ((Math.round(pos) % slideCount) + slideCount) % slideCount;
     }
     function render() {
-      var panelW = realSlides[0].offsetWidth || 300;
-      var geo = geometry(slideViewport.clientWidth || window.innerWidth);
-      var radius = panelW * geo.radiusFactor;
+      var step = slideStep();
       realSlides.forEach(function(slide, i){
         var d = wrapOffset(i - pos);
-        var angle = d * geo.stepDeg * Math.PI / 180;
-        var x = Math.sin(angle) * radius;
-        var z = (Math.cos(angle) - 1) * radius;
         var ad = Math.abs(d);
-        /* Fade out as a panel wraps around the back, so the jump from
-           one side to the other is never visible. */
-        var opacity = ad <= 1 ? 1 : Math.max(0, 1 - (ad - 1) / 0.38);
+        /* The far panel fades out before its offset wraps from one
+           side to the other, so that jump is never visible. */
+        var opacity = ad <= 1.25 ? 1 : Math.max(0, 1 - (ad - 1.25) / 0.25);
         slide.style.transform =
-          "translate(-50%,-50%) translate3d(" + x.toFixed(1) + "px,0," +
-          z.toFixed(1) + "px) rotateY(" + (d * geo.stepDeg).toFixed(2) + "deg)";
+          "translate(-50%,-50%) translateX(" + (d * step).toFixed(1) + "px)";
         slide.style.opacity = opacity.toFixed(3);
         slide.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
         slide.style.zIndex = String(100 - Math.round(ad * 10));
-        var shade = (Math.min(ad, 1) * 0.2).toFixed(3);
-        slide.style.setProperty("--shade-l", d < 0 ? shade : "0");
-        slide.style.setProperty("--shade-r", d > 0 ? shade : "0");
-        slide.style.setProperty("--sheen",
-          (0.1 * (1 - Math.min(ad, 1))).toFixed(3));
       });
       var idx = nearestIndex();
       if (idx !== lastNearest) {
@@ -1471,9 +1459,8 @@
     }
     window.addEventListener("resize", render, { passive:true });
 
-    /* Swipe / drag: the finger traces the cylinder surface, so the
-       front panel follows the finger and the side panels swing around
-       with it. Vertical movement is left to the page scroll
+    /* Swipe / drag: the row of pictures follows the finger one to
+       one. Vertical movement is left to the page scroll
        (touch-action: pan-y), which scrolls the one sheet as a whole. */
     var drag = null;
     slideViewport.addEventListener("pointerdown", function(ev){
@@ -1499,8 +1486,7 @@
         try { slideViewport.setPointerCapture(ev.pointerId); } catch (err) {}
         updateAutoplay();
       }
-      var panelW = realSlides[0].offsetWidth || 300;
-      pos = drag.startPos - dx / (panelW * 0.95);
+      pos = drag.startPos - dx / slideStep();
       targetPos = pos;
       drag.samples.push({ x: ev.clientX, t: performance.now() });
       if (drag.samples.length > 6) drag.samples.shift();
@@ -1526,13 +1512,12 @@
         return;
       }
       /* Fling: project the release velocity, then snap to a panel. */
-      var panelW = realSlides[0].offsetWidth || 300;
       var velocity = 0;
       if (samples.length > 1) {
         var first = samples[0];
         var last = samples[samples.length - 1];
         var dt = (last.t - first.t) / 1000;
-        if (dt > 0.02) velocity = -(last.x - first.x) / dt / (panelW * 0.95);
+        if (dt > 0.02) velocity = -(last.x - first.x) / dt / slideStep();
       }
       var target = Math.round(pos + velocity * 0.16);
       var dist = Math.abs(target - pos);
@@ -1868,8 +1853,8 @@
     function drawRipples(now) {
       rctx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
       var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var base = dark ? "143,176,201" : "95,127,154";
-      var highlight = dark ? "232,239,245" : "255,255,255";
+      var base = dark ? "95,192,240" : "43,155,224";
+      var highlight = dark ? "234,247,255" : "255,255,255";
 
       ripples = ripples.filter(function(r) { return now - r.start < 1700; });
 
