@@ -26,7 +26,7 @@
     --mist:#c3d2de;
     --header-bg:rgba(243,246,248,.88);
     --shadow:0 24px 60px -28px rgba(34,49,64,.38);
-    --slideshow-h:100svh;  /* the stage fills the screen; see .slideshow for the fit */
+    --slideshow-h:calc(100svh - 64px);  /* stage fills the screen under the fixed header; see .slideshow */
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -126,7 +126,7 @@
   .hv-dot{position:absolute;right:12%;bottom:15%;width:37%;aspect-ratio:1;background:var(--accent);border-radius:50%}
   .hv-sky{position:absolute;left:2%;top:6%;width:13%;aspect-ratio:1;background:var(--sky);border-radius:50%;opacity:.85}
   .hero-vtext{
-    position:absolute;right:26px;top:150px;writing-mode:vertical-rl;
+    position:absolute;right:26px;top:clamp(134px,calc(12vw + 18px),174px);writing-mode:vertical-rl;
     font-family:"Zen Old Mincho",serif;font-size:14px;letter-spacing:.5em;color:var(--ink-3);
   }
   @media (max-width:960px){
@@ -385,34 +385,12 @@
     pointer-events:none;z-index:60;
   }
 
-  /* ===== Slideshow (opening screen) ===== */
+  /* ===== Slideshow (top of the hero, above the intro and its buttons) ===== */
   header{transition:background .35s,border-color .35s}
-  /* Over the slideshow the header is transparent, so its text is
-     white in both colour schemes. The picture now runs right to
-     the screen edges, under the header, so the brand and the
-     nav each sit on a translucent slate pill to stay readable over
-     a light picture without covering it with a full bar. */
-  header.at-top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
-  header.at-top .brand{
-    background:rgba(51,78,99,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-radius:999px;padding:6px 16px 6px 12px;margin-left:-12px;
-  }
-  header.at-top .brand-name{color:#fff}
-  header.at-top .brand-sub{color:#c8d9e6}
-  header.at-top .brand-mark::before{border-color:#fff}
-  header.at-top .brand-mark::after{background:#cfe1ee}
-  header.at-top nav.main{
-    background:rgba(51,78,99,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-radius:999px;padding:4px;margin-right:-4px;
-  }
-  header.at-top nav.main a{color:#eef5fa}
-  header.at-top nav.main a:hover{color:#fff;background:rgba(255,255,255,.18)}
-  header.at-top nav.main a.cta{background:#22384c;color:#fff}
-  header.at-top nav.main a.cta:hover{background:#fff;color:#334e63}
-  @media (max-width:720px){
-    header.at-top .brand{padding:5px 11px 5px 9px;margin-left:-6px}
-    header.at-top nav.main{margin-right:-2px}
-  }
+  /* The page opens with the slideshow right under the fixed header,
+     which keeps its solid paper background from the top so the
+     picture is never hidden behind it; the header only gains its
+     bottom border once the page scrolls (see .scrolled). */
 
   main{display:block;margin:0;padding:0}
   .slideshow{
@@ -490,35 +468,40 @@
   .slide-arrow svg{width:20px;height:20px}
   @media (max-width:900px){.slide-arrow{display:none}}
 
-  /* ===== Content below the slideshow: the same single sheet =====
-     No rounded top, shadow, or grab handle — it is not a separate
-     sheet sliding over the slideshow, just the continuation of the
-     one page, meeting the slideshow stage at a straight seam. */
+  /* ===== The whole page is one single sheet =====
+     No rounded top, shadow, or grab handle — the introduction, the
+     slideshow stage, and every section below scroll together in
+     normal flow as one page, edge to edge. */
   .sheet{
-    /* Flush with the screen edges and with the slideshow above it:
-       no margin, no inset, no rounded corners — one sheet, edge to edge. */
+    /* Flush with the screen edges: no margin, no inset, no rounded
+       corners — one sheet, edge to edge. */
     position:relative;background:var(--paper);
     margin:0;width:100%;border-radius:0;
     padding-bottom:120px;
   }
   @media (max-width:640px){.sheet{padding-bottom:84px}}
 
-  /* スライドショーとシートの境目に貼った帯。分厚い帯の大部分はシート側に
-     置き、スライドショー側には上端がほんの少しだけ被る程度にする。模様や
-     質感は付けず無地で、色・文字・丸い区切りは下の .marquee の帯と統一する
+  /* スライドショーの置き場所（冒頭、自己紹介とボタンの上）。
+     ヘッダーのすぐ下から余白なしで始まる。 */
+  .slideshow-wrap{position:relative;margin-top:0}
+  /* スライドショーの下端の境目に貼った帯。分厚い帯の大部分は境目より下
+     （自己紹介側）に置き、スライドショーの絵には上端がほんの少しだけ被る
+     程度にして、絵が見えにくくならないようにする。模様や質感は付けず
+     無地で、色・文字・丸い区切りは下の .marquee の帯と統一する
      （同じ変数を使うので、ライト／ダークどちらでも揃う）。わずかに傾け、
      傾きは控えめにして、両端でも被りが大きくなりすぎたり離れたりしない
      ようにする。 */
   .seam-tape-wrap{
-    position:absolute;left:0;right:0;top:-140px;height:280px;
+    position:absolute;left:0;right:0;bottom:-140px;height:280px;
     overflow:hidden;pointer-events:none;z-index:6;
   }
   .seam-tape{
     position:absolute;left:-3%;right:-3%;top:50%;
     height:clamp(80px,10vw,112px);
-    /* top:50% が境目。そこから上へ出すのは clamp の分だけ（画面幅に
-       応じて14〜24px）で、帯の残りはすべて境目より下に来る。 */
-    transform:translateY(calc(-1 * clamp(14px,1.55vw,24px))) rotate(1.6deg);
+    /* top:50% が境目（スライドショーの下端）。帯をその下へ下げ、
+       境目より上へ出すのは clamp の分だけ（画面幅に応じて18〜28px）で、
+       帯の残りはすべて境目より下に来る。 */
+    transform:translateY(calc(-1 * clamp(18px,1.8vw,28px))) rotate(1.6deg);
     display:flex;align-items:center;overflow:hidden;
     /* .marquee と同じ無地・不透明の色（下の絵やページは透けない） */
     background:var(--accent-deep);color:#eef4f9;
@@ -544,8 +527,17 @@
     .seam-tape-track{animation-duration:40s}
   }
 
-  .sheet .hero{padding-top:104px}
-  @media (max-width:960px){.sheet .hero{padding-top:88px}}
+  /* ヒーローは固定ヘッダーの高さ分だけ空けて、スライドショーから始まる */
+  .sheet .hero{padding-top:64px}
+  @media (max-width:720px){
+    .sheet .hero{padding-top:58px}
+    :root{--slideshow-h:calc(100svh - 58px)}
+  }
+  /* 自己紹介はスライドショーの下、テープ帯が収まる余白を空けて続く */
+  .hero-intro{position:relative;padding-top:clamp(116px,12vw,156px)}
+  /* プロフィールはヒーローのすぐ下。自己紹介としてひと続きに見せるため、
+     セクション通常の上余白より詰める */
+  #about{padding-top:76px}
   section[id]{scroll-margin-top:78px}
   footer{margin-top:0}
 
@@ -588,7 +580,7 @@
 
 <canvas id="ripple-canvas" aria-hidden="true"></canvas>
 
-<header id="site-header" class="at-top">
+<header id="site-header">
   <div class="header-in">
     <a class="brand" href="#top" aria-label="うのおつゆ トップへ">
       <span class="brand-mark" aria-hidden="true"></span>
@@ -598,9 +590,9 @@
       </span>
     </a>
     <nav class="main" aria-label="メインナビゲーション">
+      <a href="#about">プロフィール</a>
       <a href="#news" class="keep">お知らせ</a>
       <a href="#works">作品</a>
-      <a href="#about">プロフィール</a>
       <a href="#commission">ご依頼</a>
       <a href="#links">リンク</a>
       <a href="#contact" class="cta">お問い合わせ</a>
@@ -610,6 +602,34 @@
 
 <main id="top">
 
+  <div class="sheet" id="sheet">
+  <div class="hero">
+  <!-- スライドショーは冒頭、自己紹介の文章と「作品を見る」「お問い合わせ」
+       ボタンの上に置く。テープ帯はその下端の境目に貼り、絵には上端が
+       ほんの少しだけ被る。自己紹介はテープの下から続く。 -->
+  <div class="slideshow-wrap">
+  <div class="seam-tape-wrap" aria-hidden="true">
+    <div class="seam-tape">
+      <div class="seam-tape-track">
+        <div class="seam-tape-group">
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+        </div>
+        <div class="seam-tape-group">
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- スライドショー（円柱カルーセル）：絵を差し替えるときは assets/slide-1.jpg 〜 slide-3.jpg を
        同じ名前のファイルで置き換えるだけです。枚数を増やすときは下の .slide を
        1ブロック複製して、画像のパスと --slide-bg を新しい絵に変えてください
@@ -639,31 +659,8 @@
       </button>
     </div>
   </section>
-
-  <div class="sheet" id="sheet">
-  <div class="seam-tape-wrap" aria-hidden="true">
-    <div class="seam-tape">
-      <div class="seam-tape-track">
-        <div class="seam-tape-group">
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-        </div>
-        <div class="seam-tape-group">
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-          <span>Uno Otsuyu</span><i></i><span>Illustration</span><i></i>
-        </div>
-      </div>
-    </div>
   </div>
-  <div class="hero">
+    <div class="hero-intro">
     <p class="hero-vtext" aria-hidden="true">イラストレーター</p>
     <div class="wrap hero-grid">
       <div>
@@ -705,7 +702,47 @@
         <span>Illustration <i></i></span><span>Character Art <i></i></span><span>Key Visual <i></i></span><span>Cover Art <i></i></span><span>Portfolio <i></i></span><span>Commission <i></i></span>
       </div>
     </div>
+    </div><!-- /.hero-intro -->
   </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-title">
+          <span class="sec-no">01</span>
+          <h2>プロフィール</h2>
+          <span class="sec-en latin">About</span>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-lead">よろしくお願いします<span class="dot">。</span>わーいわーい。</p>
+          <p class="about-text">
+            イラストレーターとして活動しています。ソーシャルゲームやアニメの
+            キャラクターイラストを中心に、デジタルで制作しています。
+          </p>
+          <p class="about-text">
+            また、DL同人のサークル「小露屋」として、同人誌の製作も行っています。
+            作品の世界観に合わせた一枚絵など、ご相談ください。
+          </p>
+          <dl class="profile-table">
+            <div><dt>名前</dt><dd>うのおつゆ</dd></div>
+            <div><dt>サークル名</dt><dd>小露屋（DL同人）</dd></div>
+            <div><dt>活動内容</dt><dd>イラスト制作 / 同人誌製作</dd></div>
+            <div><dt>得意分野</dt><dd>キャラクターイラスト、一枚絵、表紙イラスト</dd></div>
+          </dl>
+        </div>
+
+        <div class="about-visual reveal" aria-hidden="true">
+          <div class="av-ring"></div>
+          <div class="av-dot"></div>
+          <div class="av-sky"></div>
+          <span class="av-label">Uno Otsuyu</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- お知らせ：横長のバナーで表示し、押すと詳細ページ（#info-…）へ移ります。
        新しいお知らせを増やすときは、バナー1つと、下の .info-detail 1つを複製して、
@@ -715,7 +752,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
-          <span class="sec-no">01</span>
+          <span class="sec-no">02</span>
           <h2>お知らせ</h2>
           <span class="sec-en latin">News / Information</span>
         </div>
@@ -760,7 +797,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
-          <span class="sec-no">02</span>
+          <span class="sec-no">03</span>
           <h2>作品</h2>
           <span class="sec-sub">ポートフォリオ</span>
           <span class="sec-en latin">Works / Portfolio</span>
@@ -793,45 +830,6 @@
         </article>
       </div>
       <p class="works-foot">最新の作品はSNSでも公開しています。</p>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-title">
-          <span class="sec-no">03</span>
-          <h2>プロフィール</h2>
-          <span class="sec-en latin">About</span>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="reveal">
-          <p class="about-lead">よろしくお願いします<span class="dot">。</span>わーいわーい。</p>
-          <p class="about-text">
-            イラストレーターとして活動しています。ソーシャルゲームやアニメの
-            キャラクターイラストを中心に、デジタルで制作しています。
-          </p>
-          <p class="about-text">
-            また、DL同人のサークル「小露屋」として、同人誌の製作も行っています。
-            作品の世界観に合わせた一枚絵など、ご相談ください。
-          </p>
-          <dl class="profile-table">
-            <div><dt>名前</dt><dd>うのおつゆ</dd></div>
-            <div><dt>サークル名</dt><dd>小露屋（DL同人）</dd></div>
-            <div><dt>活動内容</dt><dd>イラスト制作 / 同人誌製作</dd></div>
-            <div><dt>得意分野</dt><dd>キャラクターイラスト、一枚絵、表紙イラスト</dd></div>
-          </dl>
-        </div>
-
-        <div class="about-visual reveal" aria-hidden="true">
-          <div class="av-ring"></div>
-          <div class="av-dot"></div>
-          <div class="av-sky"></div>
-          <span class="av-label">Uno Otsuyu</span>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1094,9 +1092,9 @@
         <p class="footer-sub latin">Uno Otsuyu — Illustrator</p>
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="#about">プロフィール</a>
         <a href="#news">お知らせ</a>
         <a href="#works">作品</a>
-        <a href="#about">プロフィール</a>
         <a href="#commission">ご依頼</a>
         <a href="#contact">お問い合わせ</a>
         <a href="#links">リンク</a>
@@ -1121,7 +1119,7 @@
   var slideViewport = document.getElementById("slide-viewport");
   var slideTrack = document.getElementById("slide-track");
   var sheet = document.getElementById("sheet");
-  var slideCovered = false;
+  var slideCovered = true; /* until the slideshow scrolls into view */
   var updateAutoplay = function(){};
 
   if (slideshow && slideTrack) {
@@ -1342,15 +1340,18 @@
     updateAutoplay();
   }
 
-  /* Header state as the single sheet scrolls: transparent with white
-     text over the slideshow stage, solid once past it. Autoplay
-     pauses once the slideshow has scrolled mostly out of view. */
+  /* Header gains its bottom border once the page scrolls. Autoplay
+     runs only while the slideshow (at the top of the hero, above
+     the intro text and buttons) is actually in view. */
   function onScroll(){
     var y = window.scrollY;
-    var stageH = slideshow ? slideshow.offsetHeight : (window.innerHeight || 1);
     header.classList.toggle("scrolled", y > 8);
-    header.classList.toggle("at-top", !document.body.classList.contains("info-open") && y < stageH - 90);
-    var covered = document.body.classList.contains("info-open") || y > stageH * 0.55;
+    var covered = true;
+    if (slideshow && !document.body.classList.contains("info-open")) {
+      var rect = slideshow.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      covered = rect.bottom < vh * 0.45 || rect.top > vh * 0.55;
+    }
     if (covered !== slideCovered) {
       slideCovered = covered;
       updateAutoplay();
