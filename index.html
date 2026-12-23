@@ -698,8 +698,127 @@
   section[id]{scroll-margin-top:78px}
   footer{margin-top:0}
 
+  /* ===== オープニング =====
+     ページを開いた直後だけ全画面に被さる演出。下から明るい水色の泡
+     （大小さまざまな丸）がワーっと湧き上がり、真ん中に「うのおつゆ」
+     の文字が浮かんで、数秒で本編へ溶けていく。泡はJSが生成する。
+     JSが動かなくてもCSSアニメーションだけで自動的に消える。
+     動きを減らす設定（prefers-reduced-motion）では表示しない。 */
+  body.opening-active{overflow:hidden}
+  #opening{
+    position:fixed;inset:0;z-index:200;overflow:hidden;cursor:pointer;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(circle at 50% 40%,rgba(255,255,255,.96) 0%,rgba(227,245,254,.94) 46%,rgba(189,231,250,.98) 100%);
+    animation:opening-exit .7s ease 1.95s forwards;
+  }
+  @keyframes opening-exit{
+    to{opacity:0;visibility:hidden}
+  }
+  /* タップ／クリック・キー・スクロールで早送りしたとき */
+  #opening.is-leaving{
+    animation:none;opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .45s ease,visibility 0s linear .45s;
+  }
+  body.opening-reveal #opening{pointer-events:none}
+
+  /* ブランドマークの輪と丸を大きく置いた、名前の後ろの輪 */
+  .opening-ring{
+    position:absolute;left:50%;top:50%;z-index:0;
+    width:min(72vmin,560px);aspect-ratio:1;border-radius:50%;
+    border:2px solid var(--accent);opacity:0;
+    transform:translate(-50%,-54%) scale(.7);
+    animation:opening-ring 2.3s cubic-bezier(.22,1,.36,1) .15s both;
+  }
+  .opening-ring::after{
+    content:"";position:absolute;right:6%;bottom:9%;
+    width:11%;aspect-ratio:1;border-radius:50%;background:var(--accent);
+  }
+  @keyframes opening-ring{
+    0%{opacity:0;transform:translate(-50%,-54%) scale(.7)}
+    35%{opacity:.32}
+    100%{opacity:.14;transform:translate(-50%,-54%) scale(1.06)}
+  }
+
+  /* 泡：JSが --x / --size / --delay / --duration / --sway / --o を入れる */
+  .opening-bubble{
+    position:absolute;z-index:1;left:var(--x);bottom:calc(var(--size) * -1 - 28px);
+    width:var(--size);height:var(--size);border-radius:50%;
+    margin-left:calc(var(--size) / -2);
+    opacity:0;pointer-events:none;will-change:transform,opacity;
+    animation:opening-bubble var(--duration) cubic-bezier(.3,.55,.45,1) var(--delay) both;
+  }
+  .opening-bubble.is-front{z-index:3}
+  .opening-bubble.is-glass{
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.28) 20%,rgba(143,212,247,.30) 58%,rgba(43,155,224,.45) 100%);
+    border:1.5px solid rgba(43,155,224,.5);
+    box-shadow:inset -6px -8px 14px rgba(43,155,224,.18);
+  }
+  .opening-bubble.is-solid{background:var(--sky)}
+  .opening-bubble.is-solid-deep{background:var(--accent)}
+  .opening-bubble.is-mist{background:var(--mist)}
+  .opening-bubble.is-ring{border:2.5px solid var(--accent);background:rgba(255,255,255,.14)}
+  @keyframes opening-bubble{
+    0%{opacity:0;transform:translate3d(0,0,0) scale(.7)}
+    10%{opacity:var(--o)}
+    50%{transform:translate3d(var(--sway),-56vh,0) scale(1)}
+    50%{transform:translate3d(var(--sway),-56svh,0) scale(1)}
+    88%{opacity:var(--o)}
+    100%{opacity:0;transform:translate3d(calc(var(--sway) * -.6),calc(-104vh - var(--size)),0) scale(1.05)}
+    100%{opacity:0;transform:translate3d(calc(var(--sway) * -.6),calc(-104svh - var(--size)),0) scale(1.05)}
+  }
+
+  .opening-name-wrap{position:relative;z-index:2;text-align:center;padding:0 20px}
+  .opening-name{
+    margin:0;font-family:"Zen Old Mincho",serif;font-weight:900;
+    font-size:clamp(52px,11vw,104px);line-height:1.15;letter-spacing:.04em;
+    color:var(--ink);white-space:nowrap;
+  }
+  .opening-name .ch{
+    display:inline-block;opacity:0;
+    animation:opening-char .8s cubic-bezier(.22,1,.36,1) calc(.3s + var(--i) * .09s) both;
+  }
+  @keyframes opening-char{
+    from{opacity:0;transform:translateY(36px) scale(.92);filter:blur(6px)}
+    to{opacity:1;transform:none;filter:blur(0)}
+  }
+  .opening-name .dot{
+    display:inline-block;width:.24em;height:.24em;border-radius:50%;
+    background:var(--accent);margin-left:.1em;opacity:0;
+    animation:opening-dot .55s cubic-bezier(.34,1.56,.64,1) .92s both;
+  }
+  @keyframes opening-dot{
+    from{opacity:0;transform:translateY(.35em) scale(0)}
+    to{opacity:1;transform:none}
+  }
+  .opening-roman{
+    margin:16px 0 0;font-size:11.5px;color:var(--ink-3);opacity:0;
+    animation:opening-roman .8s ease 1.05s both;
+  }
+  @keyframes opening-roman{
+    from{opacity:0;transform:translateY(10px);letter-spacing:.55em}
+    to{opacity:1;transform:none;letter-spacing:.34em}
+  }
+
+  /* オープニングが溶けるタイミングで、本編の冒頭がふわりと現れる */
+  body.opening-active header,
+  body.opening-active .hero-status,
+  body.opening-active h1.name,
+  body.opening-active .name-roman,
+  body.opening-active .slideshow-wrap{opacity:0}
+  body.opening-reveal header{animation:opening-hero-in .7s ease both}
+  body.opening-reveal .hero-status{animation:opening-hero-in .7s ease .05s both}
+  body.opening-reveal h1.name{animation:opening-hero-in .8s cubic-bezier(.22,1,.36,1) .12s both}
+  body.opening-reveal .name-roman{animation:opening-hero-in .7s ease .24s both}
+  body.opening-reveal .slideshow-wrap{animation:opening-hero-in .9s cubic-bezier(.22,1,.36,1) .32s both}
+  @keyframes opening-hero-in{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:none}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
+    #opening{display:none}
     .marquee-track,.seam-tape-track,.hero-status i{animation:none}
     .reveal.in{animation:none}
     .btn,.plate,.plate-art .shape,.news-banner,.news-arrow{transition:none}
@@ -710,6 +829,17 @@
 </style>
 </head>
 <body>
+
+<!-- オープニング：開いた直後だけ表示される演出。下から泡が湧き上がり、
+     真ん中に名前が出て、数秒で本編へつながります。タップ／クリックで
+     早送りできます。泡はJSが生成し、終わるとこの要素ごと取り除かれます。 -->
+<div id="opening" aria-hidden="true">
+  <div class="opening-ring"></div>
+  <div class="opening-name-wrap">
+    <p class="opening-name"><span class="ch" style="--i:0">う</span><span class="ch" style="--i:1">の</span><span class="ch" style="--i:2">お</span><span class="ch" style="--i:3">つ</span><span class="ch" style="--i:4">ゆ</span><span class="dot"></span></p>
+    <p class="opening-roman latin">Uno Otsuyu — Illustrator</p>
+  </div>
+</div>
 
 <!-- お知らせの項目アイコン：コミケ＝ブース、メロンブックス＝メロン、グッズ＝バッグ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1377,6 +1507,104 @@
   "use strict";
   var header = document.getElementById("site-header");
   var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ===== オープニング =====
+     下から明るい水色の泡（大小さまざまな丸）がワーっと湧き上がり、
+     真ん中に「うのおつゆ」が出て、約2秒後から本編へ溶けていく。
+     タップ／クリック・キー・スクロールで早送りできる。動きを減らす
+     設定のときと、ページ内リンク（#works など）で直接開いたときは
+     出さずにすぐ本編を見せる。 */
+  (function opening(){
+    var el = document.getElementById("opening");
+    if (!el) return;
+    var hash = window.location.hash;
+    if (reduceMotionQuery.matches || (hash && hash !== "#top")) {
+      el.remove();
+      return;
+    }
+
+    /* 泡を生成する。横位置は画面全体へ均しつつ少しずらし、大きさは
+       小さいもの多め・大きなもの少なめに混ぜる。 */
+    var kinds = ["is-glass", "is-glass", "is-solid", "is-mist", "is-ring", "is-solid-deep"];
+    var count = window.innerWidth < 640 ? 34 : 48;
+    var maxSize = window.innerWidth < 640 ? 104 : 148;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var r = Math.random();
+      var size = r < 0.55 ? 8 + Math.random() * 26
+        : r < 0.86 ? 34 + Math.random() * 44
+        : 78 + Math.random() * (maxSize - 78);
+      var kind = kinds[Math.floor(Math.random() * kinds.length)];
+      var bubble = document.createElement("span");
+      bubble.className = "opening-bubble " + kind + (Math.random() < 0.18 ? " is-front" : "");
+      bubble.style.setProperty("--x", (((i + Math.random()) / count) * 100).toFixed(2) + "%");
+      bubble.style.setProperty("--size", size.toFixed(0) + "px");
+      bubble.style.setProperty("--delay", (Math.random() * Math.random() * 0.95).toFixed(2) + "s");
+      bubble.style.setProperty("--duration", (1.7 + Math.random() * 0.95).toFixed(2) + "s");
+      bubble.style.setProperty("--sway", ((Math.random() - 0.5) * 72).toFixed(0) + "px");
+      var opacity = kind === "is-solid-deep" ? 0.5 + Math.random() * 0.35
+        : kind === "is-ring" ? 0.45 + Math.random() * 0.4
+        : 0.55 + Math.random() * 0.45;
+      if (size > 90) opacity *= 0.75; /* 大きな泡は薄くして名前を邪魔しない */
+      bubble.style.setProperty("--o", opacity.toFixed(2));
+      frag.appendChild(bubble);
+    }
+    el.appendChild(frag);
+
+    /* 演出の間は本編を隠してスクロールとフォーカスを止める */
+    document.body.classList.add("opening-active");
+    var locked = [header, document.querySelector("main"), document.querySelector("footer")];
+    locked.forEach(function(node){ if (node) node.setAttribute("inert", ""); });
+
+    var done = false;
+    var revealTimer = null;
+    var removeTimer = null;
+
+    function cleanup() {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("wheel", leave, { passive: true });
+      el.removeEventListener("pointerdown", leave);
+    }
+    function reveal() {
+      document.body.classList.remove("opening-active");
+      document.body.classList.add("opening-reveal");
+      locked.forEach(function(node){ if (node) node.removeAttribute("inert"); });
+    }
+    function finish() {
+      cleanup();
+      el.remove();
+    }
+    /* 早送り：その場で溶かして本編を出す */
+    function leave() {
+      if (done) return;
+      done = true;
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(removeTimer);
+      el.classList.add("is-leaving");
+      reveal();
+      cleanup();
+      window.setTimeout(finish, 500);
+    }
+    function onKey(ev) {
+      if (ev.key === "Escape" || ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        leave();
+      }
+    }
+    el.addEventListener("pointerdown", leave);
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("wheel", leave, { passive: true });
+
+    /* 通常の流れ：CSSのフェード（1.95秒〜）に合わせて本編を出し、
+       溶け終わったら要素を取り除く。念のための最終タイマーも置く。 */
+    revealTimer = window.setTimeout(function(){
+      if (done) return;
+      done = true;
+      reveal();
+      cleanup();
+    }, 1950);
+    removeTimer = window.setTimeout(finish, 2750);
+  })();
 
   /* ===== ハンバーガーメニュー =====
      三本線ボタンで全画面メニューを開閉する。開いている間は背景の
