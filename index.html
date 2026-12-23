@@ -26,7 +26,7 @@
     --mist:#c3d2de;
     --header-bg:rgba(243,246,248,.88);
     --shadow:0 24px 60px -28px rgba(34,49,64,.38);
-    --sheet-peek:clamp(64px,10svh,88px);  /* how much of the sheet shows on load */
+    --slideshow-h:78svh;  /* compact stage; the sheet below already shows on load */
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -294,16 +294,23 @@
 
   .slideshow{
     position:sticky;top:0;z-index:0;padding:0;
-    /* Shorter than the screen by the sheet peek, so the sheet that
-       scrolls over it is already slightly visible at the bottom on
-       load, and the whole artwork fits in the space above it. */
-    height:calc(100vh - var(--sheet-peek));
-    height:calc(100svh - var(--sheet-peek));
+    /* A compact stage rather than the full screen: the sheet that
+       scrolls over it is already visible below it on load. */
+    height:78vh;
+    height:var(--slideshow-h);
     overflow:hidden;
-    /* Panel width is capped by the stage height as well as the screen
-       width, so the full picture (bottom included) always fits. */
-    --panel-w:min(80vw,calc((100svh - 260px)*.64),500px);
+    /* Panel width is capped by both the screen width and the stage
+       height, so all three pictures fit whole — side panels and the
+       gaps between them included — with nothing cropped by the
+       screen edges, the header, or the sheet. */
+    --panel-w:min(30vw,calc((var(--slideshow-h) - 196px)*.707),320px);
     background:radial-gradient(125% 92% at 50% 36%,#ffffff 0%,#eef4f9 54%,#d7e4ee 100%);
+  }
+  @media (max-width:900px){
+    .slideshow{--panel-w:min(38vw,calc((var(--slideshow-h) - 196px)*.707),300px)}
+  }
+  @media (max-width:640px){
+    .slideshow{--panel-w:min(44vw,calc((var(--slideshow-h) - 196px)*.707))}
   }
   .slideshow-inner{position:absolute;inset:0;will-change:transform,filter}
   .slide-viewport{
@@ -313,16 +320,16 @@
   .slide-viewport.dragging{cursor:grabbing}
   /* Soft elliptical shadow under the cylinder, grounding the panels. */
   .cylinder-shadow{
-    position:absolute;left:50%;top:calc(48.5% + var(--panel-w)*.66);
-    width:calc(var(--panel-w)*1.8);height:96px;transform:translateX(-50%);
+    position:absolute;left:50%;top:calc(47% + var(--panel-w)*.68);
+    width:calc(var(--panel-w)*1.8);height:min(96px,calc(var(--panel-w)*.34));transform:translateX(-50%);
     background:radial-gradient(50% 50% at 50% 50%,rgba(34,49,64,.32),rgba(34,49,64,0) 68%);
     filter:blur(7px);pointer-events:none;
   }
   .slide-track{position:absolute;inset:0;transform-style:preserve-3d}
   .slide{
-    position:absolute;left:50%;top:48.5%;
+    position:absolute;left:50%;top:47%;
     width:var(--panel-w);aspect-ratio:1240/1754;
-    overflow:hidden;background:#fff;border-radius:20px;
+    overflow:hidden;background:#fff;border-radius:18px;
     border:1px solid rgba(67,94,118,.16);
     box-shadow:0 34px 60px -22px rgba(34,49,64,.42),0 10px 24px -12px rgba(34,49,64,.28);
     user-select:none;-webkit-user-select:none;
@@ -352,10 +359,10 @@
       rgba(34,49,64,var(--shade-r,0)) 100%);
   }
   @media (max-height:560px){
-    :root{--sheet-peek:52px}
-    .slideshow{--panel-w:min(48vw,calc((100svh - 150px)*.68),520px)}
-    .slide{top:45%}
-    .cylinder-shadow{top:calc(45% + var(--panel-w)*.66)}
+    :root{--slideshow-h:88svh}
+    .slideshow{--panel-w:min(34vw,calc((var(--slideshow-h) - 150px)*.707),300px)}
+    .slide{top:46%}
+    .cylinder-shadow{top:calc(46% + var(--panel-w)*.68)}
   }
   .slideshow-scrim{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
   .slideshow-scrim.top{top:0;height:130px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
@@ -369,10 +376,10 @@
     transition:background .2s,color .2s,transform .2s;
   }
   .slide-arrow:hover{background:#435e76;color:#fff}
-  .slide-arrow.prev{left:max(22px,4vw)}
-  .slide-arrow.next{right:max(22px,4vw)}
+  .slide-arrow.prev{left:max(22px,calc(50% - var(--panel-w)*1.34))}
+  .slide-arrow.next{right:max(22px,calc(50% - var(--panel-w)*1.34))}
   .slide-arrow svg{width:20px;height:20px}
-  @media (max-width:640px){.slide-arrow{display:none}}
+  @media (max-width:900px){.slide-arrow{display:none}}
 
   .slideshow-ui{
     position:absolute;left:0;right:0;bottom:0;z-index:3;
@@ -794,8 +801,17 @@
        cylinder's surface as it turns. */
     var realSlides = Array.prototype.slice.call(slideTrack.children);
     var slideCount = realSlides.length;
-    var STEP_DEG = 42;              /* angle between neighbouring panels */
-    var RADIUS_FACTOR = 1.303;      /* (panelW/2) / tan(STEP/2), per panelW */
+    /* Angle between neighbouring panels and the cylinder radius, per
+       panel width. The radius is deliberately larger than the value
+       that would make panel edges meet ((panelW/2) / tan(step/2)), so
+       a clear gap of background shows between pictures. Narrow
+       screens turn the side panels further around the cylinder, which
+       keeps all three pictures whole inside the screen width. */
+    function geometry(viewportW) {
+      if (viewportW <= 640) return { stepDeg: 58, radiusFactor: 1.10 };
+      if (viewportW <= 900) return { stepDeg: 54, radiusFactor: 1.20 };
+      return { stepDeg: 50, radiusFactor: 1.32 };
+    }
     var pos = 0;
     var targetPos = 0;
     var lastNearest = -1;
@@ -825,10 +841,11 @@
     }
     function render() {
       var panelW = realSlides[0].offsetWidth || 300;
-      var radius = panelW * RADIUS_FACTOR;
+      var geo = geometry(slideViewport.clientWidth || window.innerWidth);
+      var radius = panelW * geo.radiusFactor;
       realSlides.forEach(function(slide, i){
         var d = wrapOffset(i - pos);
-        var angle = d * STEP_DEG * Math.PI / 180;
+        var angle = d * geo.stepDeg * Math.PI / 180;
         var x = Math.sin(angle) * radius;
         var z = (Math.cos(angle) - 1) * radius;
         var ad = Math.abs(d);
@@ -837,7 +854,7 @@
         var opacity = ad <= 1 ? 1 : Math.max(0, 1 - (ad - 1) / 0.38);
         slide.style.transform =
           "translate(-50%,-50%) translate3d(" + x.toFixed(1) + "px,0," +
-          z.toFixed(1) + "px) rotateY(" + (d * STEP_DEG).toFixed(2) + "deg)";
+          z.toFixed(1) + "px) rotateY(" + (d * geo.stepDeg).toFixed(2) + "deg)";
         slide.style.opacity = opacity.toFixed(3);
         slide.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
         slide.style.zIndex = String(100 - Math.round(ad * 10));
@@ -892,7 +909,7 @@
       animId = window.requestAnimationFrame(frame);
     }
     function stepBy(delta) {
-      animateTo(Math.round(targetPos) + delta, 850, true);
+      animateTo(Math.round(targetPos) + delta, 680, true);
       updateAutoplay();
     }
     function goToIndex(i) {
@@ -901,7 +918,7 @@
       var current = ((base % slideCount) + slideCount) % slideCount;
       var forward = ((i - current) % slideCount + slideCount) % slideCount;
       var delta = forward > slideCount / 2 ? forward - slideCount : forward;
-      animateTo(base + delta, 850, true);
+      animateTo(base + delta, 680, true);
       updateAutoplay();
     }
 
@@ -917,8 +934,8 @@
       if (autoplayTimer) { window.clearInterval(autoplayTimer); autoplayTimer = null; }
       if (!canAutoplay()) return;
       autoplayTimer = window.setInterval(function(){
-        animateTo(Math.round(targetPos) + 1, 950, true);
-      }, 4500);
+        animateTo(Math.round(targetPos) + 1, 720, true);
+      }, 3400);
     };
 
     document.getElementById("slide-prev").addEventListener("click", function(){ stepBy(-1); });
@@ -989,7 +1006,7 @@
           var idx = realSlides.indexOf(slideEl);
           if (idx >= 0 && idx !== nearestIndex()) { goToIndex(idx); return; }
         }
-        if (pos !== Math.round(pos)) animateTo(Math.round(pos), 500, false);
+        if (pos !== Math.round(pos)) animateTo(Math.round(pos), 420, false);
         updateAutoplay();
         return;
       }
@@ -1004,7 +1021,7 @@
       }
       var target = Math.round(pos + velocity * 0.16);
       var dist = Math.abs(target - pos);
-      animateTo(target, Math.min(380 + dist * 340, 780), false);
+      animateTo(target, Math.min(320 + dist * 300, 680), false);
       updateAutoplay();
     }
     slideViewport.addEventListener("pointerup", endDrag);
