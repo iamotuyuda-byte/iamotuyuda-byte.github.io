@@ -287,7 +287,7 @@
   }
   .name-roman{margin-top:10px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:16px}
   .name-roman::after{content:"";height:1px;background:var(--line);flex:1;max-width:180px}
-  /* 大きな名前の枠。オープニング後の落下・揺れアニメーションの対象。 */
+  /* 大きな名前の枠。 */
   .hero-name-stage{position:relative;width:fit-content;max-width:100%;margin-top:22px}
   .hero-name-stage h1.name{position:relative;z-index:1;margin-top:0}
   .hero-status,.name-roman{position:relative;z-index:1}
@@ -802,38 +802,7 @@
   body.opening-active .slideshow-wrap{opacity:0}
   body.opening-reveal header{animation:opening-hero-in .7s ease both}
   body.opening-reveal .hero-status{animation:opening-hero-in .7s ease .05s both}
-  /* 水玉の導入が溶けたあと、大きな名前が上からぶら下がるように
-     落ちてきて、着地後にわずかに揺れて止まる。
-     紐は描かず、回転の中心を名前より上に置いて吊られた揺れにする。 */
-  body.opening-reveal .hero-name-stage{
-    transform-origin:50% -140px;
-    animation:opening-name-drop 1.7s linear .08s both;
-    will-change:transform,opacity;
-  }
-  @keyframes opening-name-drop{
-    0%{
-      opacity:0;transform:translateY(-44vh) rotate(-2.4deg);
-      animation-timing-function:cubic-bezier(.55,0,.85,.36);
-    }
-    14%{opacity:1}
-    46%{
-      opacity:1;transform:translateY(0) rotate(1.5deg);
-      animation-timing-function:cubic-bezier(.22,1,.36,1);
-    }
-    62%{
-      transform:translateY(-10px) rotate(-1.1deg);
-      animation-timing-function:cubic-bezier(.45,0,.65,1);
-    }
-    76%{
-      transform:translateY(0) rotate(.65deg);
-      animation-timing-function:cubic-bezier(.22,1,.36,1);
-    }
-    88%{
-      transform:translateY(-3px) rotate(-.32deg);
-      animation-timing-function:cubic-bezier(.45,0,.65,1);
-    }
-    100%{opacity:1;transform:translateY(0) rotate(0deg)}
-  }
+  body.opening-reveal .hero-name-stage{animation:opening-hero-in .7s ease .12s both}
   body.opening-reveal .name-roman{animation:opening-hero-in .7s ease .24s both}
   body.opening-reveal .slideshow-wrap{animation:opening-hero-in .9s cubic-bezier(.22,1,.36,1) .32s both}
   @keyframes opening-hero-in{
@@ -844,7 +813,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     #opening{display:none}
-    /* 名前の落下・揺れも止め、最初から定位置に置く */
+    /* 名前も最初から定位置に置く */
     body.opening-reveal .hero-name-stage{animation:none;transform:none;opacity:1}
     .marquee-track,.seam-tape-track,.hero-status i{animation:none}
     .av-emblem .emblem-text-rotor{animation:none}
