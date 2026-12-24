@@ -467,17 +467,18 @@
   .profile-table dd{margin:0;font-weight:500}
   @media (max-width:520px){.profile-table div{grid-template-columns:104px 1fr}}
   /* プロフィールの大きなロゴ：四角の枠や薄青の背景は付けず、透過背景で
-     ロゴだけを中央に大きく置く（輪郭円＋右下の淡い青の塗り円＋
-     周囲を円形に回る英字） */
+     ロゴだけを中央に大きく置く。丸は3つ（中央の大きな輪郭円＋右下の
+     大きな塗り円＋左上に離れた小さい塗り円）で、周囲の英字だけが回る */
   .about-visual{position:relative;display:grid;place-items:center;border-radius:0;overflow:visible;background:transparent;aspect-ratio:4/4.4;border:none;box-shadow:none}
   .av-emblem{width:min(92%,540px);height:auto;display:block}
   .av-emblem .emblem-ring{fill:none;stroke:var(--accent-deep);stroke-width:4}
   .av-emblem .emblem-dot{fill:var(--sky)}
+  .av-emblem .emblem-dot-small{fill:var(--mist)}
   .av-emblem .emblem-text{
     font-family:"Archivo",sans-serif;font-size:24px;font-weight:600;
     letter-spacing:5px;fill:var(--accent-deep);
   }
-  /* 円形の英字だけがゆっくり回る。中央の輪郭円と塗り円は固定。 */
+  /* 円形の英字だけがゆっくり回る。3つの丸は固定。 */
   .av-emblem .emblem-text-rotor{
     transform-origin:220px 220px;
     animation:emblem-text-spin 60s linear infinite;
@@ -1051,13 +1052,14 @@
               <defs>
                 <path id="emblem-text-circle" d="M220,42 a178,178 0 1,1 -0.1,0" fill="none" />
               </defs>
-              <circle class="emblem-ring" cx="192" cy="192" r="128" />
-              <circle class="emblem-dot" cx="284" cy="284" r="74" />
+              <circle class="emblem-ring" cx="197" cy="218" r="131" />
+              <circle class="emblem-dot" cx="306" cy="300" r="78" />
               <g class="emblem-text-rotor">
                 <text class="emblem-text" transform="rotate(-43 220 220)">
                   <textPath href="#emblem-text-circle" textLength="1108" lengthAdjust="spacing">UNO OTSUYU ・ ILLUSTRATION ・ CHARACTER ・</textPath>
                 </text>
               </g>
+              <circle class="emblem-dot-small" cx="48" cy="68" r="28" />
             </svg>
           </div>
         </div>
