@@ -466,9 +466,10 @@
   .profile-table dt{font-weight:900;letter-spacing:.14em;color:var(--ink-3);font-size:12px;padding-top:3px}
   .profile-table dd{margin:0;font-weight:500}
   @media (max-width:520px){.profile-table div{grid-template-columns:104px 1fr}}
-  /* プロフィールの大きなカード：旧版の大きな丸いロゴ（輪郭円＋右下の
-     淡い青の塗り円＋周囲を円形に回る英字）を中央に大きく置く */
-  .about-visual{position:relative;display:grid;place-items:center;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--accent-soft),var(--sky-soft) 55%,var(--mist));aspect-ratio:4/4.4;border:1px solid var(--line)}
+  /* プロフィールの大きなロゴ：四角の枠や薄青の背景は付けず、透過背景で
+     ロゴだけを中央に大きく置く（輪郭円＋右下の淡い青の塗り円＋
+     周囲を円形に回る英字） */
+  .about-visual{position:relative;display:grid;place-items:center;border-radius:0;overflow:visible;background:transparent;aspect-ratio:4/4.4;border:none;box-shadow:none}
   .av-emblem{width:min(92%,540px);height:auto;display:block}
   .av-emblem .emblem-ring{fill:none;stroke:var(--accent-deep);stroke-width:4}
   .av-emblem .emblem-dot{fill:var(--sky)}
