@@ -597,6 +597,9 @@
   .link-mark svg{width:24px;height:24px}
   /* 成人向けTwitterは一般向けと見分けられるよう、濃い青の丸にする */
   .link-row[data-sns="twitter-adult"] .link-mark{background:var(--ink)}
+  a.link-row{transition:background .2s}
+  a.link-row:hover{background:var(--paper-2)}
+  a.link-row:focus-visible{outline:2px solid var(--accent-deep);outline-offset:-2px}
   .link-main{min-width:0}
   .link-row h3{margin:0;font-size:16px;font-weight:900;letter-spacing:.04em;line-height:1.45;overflow-wrap:anywhere}
   .link-row p{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
@@ -1110,7 +1113,6 @@
   .link-group-head h3{margin:0;font-family:"Zen Old Mincho",serif;font-size:22px;letter-spacing:.1em}
   .link-group-head span{font-size:11px;color:var(--ink-3);letter-spacing:.2em}
   .link-group .link-list{border-top:1px solid var(--line)}
-  .adult-link-btn{margin-top:8px;min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--adult);background:transparent;color:var(--adult);font-weight:900;font-size:12px}
   .info-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1.5px solid var(--accent-deep);margin:0 0 36px}
   .info-bar div{background:var(--paper);padding:14px 16px}
   .info-bar dt{font-size:10.5px;font-weight:900;letter-spacing:.16em;color:var(--ink-3)}
@@ -1799,14 +1801,14 @@
             <p>作品の公開とお知らせはこちら。</p>
           </div>
           <span class="link-state">準備中</span>
-        </div><div class="link-row" data-sns="twitter-adult">
+        </div><a class="link-row" data-sns="twitter-adult" href="https://x.com/amGoiyadoru2" target="_blank" rel="noopener">
           <span class="link-mark" aria-hidden="true"><svg><use href="#icon-x"/></svg></span>
           <div class="link-main">
             <h3>Twitter（成人向け）</h3>
-            <p>成人向け作品とお知らせはこちら。</p>
+            <p>成人向け作品とお知らせはこちら。@amGoiyadoru2</p>
           </div>
-          <button type="button" class="adult-link-btn" id="adult-link-btn" aria-haspopup="dialog">年齢確認して見る</button><span class="link-state">準備中</span>
-        </div><div class="link-row" data-sns="instagram">
+          <span class="link-state">開く ↗</span>
+        </a><div class="link-row" data-sns="instagram">
           <span class="link-mark" aria-hidden="true"><svg><use href="#icon-instagram"/></svg></span>
           <div class="link-main">
             <h3>Instagram</h3>
@@ -3008,8 +3010,6 @@
       document.getElementById("news-to-special").addEventListener("click", function(){ closeSheet(); });
     });
   });
-  var adultLinkBtn = document.getElementById("adult-link-btn");
-  if (adultLinkBtn) adultLinkBtn.addEventListener("click", function(){ openAgeGate(null); });
   document.querySelectorAll(".book").forEach(function(book){
     book.addEventListener("click", function(){
       var kind = book.getAttribute("data-book");
