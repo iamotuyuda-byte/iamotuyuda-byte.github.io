@@ -933,67 +933,11 @@
     .marquee{margin-top:44px}
   }
 
-  /* ===== もう一案：提案4・5 =====
-     4. 作品への入口カード：作品セクションの入口に、水滴／雲形フレームの
-        2列カード4つを置き、各セクションへの導線にする。
-     5. メニューと依頼導線：全画面メニューの項目を白いピル型にし、
-        現在位置に水滴の印を付ける。右下に小さな固定ピルボタンを置く。 */
+  /* ===== もう一案：提案5 =====
+     メニューと依頼導線：全画面メニューの項目を白いピル型にし、
+     現在位置に水滴の印を付ける。右下に小さな固定ピルボタンを置く。 */
 
-  /* --- 4. 作品への入口カード --- */
-  .entry-cards{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:18px;margin:0 0 40px;
-  }
-  .entry-card{
-    position:relative;display:flex;align-items:center;gap:18px;
-    padding:24px 26px;min-height:104px;
-    background:var(--sky-soft);color:var(--ink);
-    /* 水滴形フレーム：角ごとに丸みを変え、カードごとに寄せる角を替える */
-    border-radius:44px 44px 44px 12px;
-    transition:transform .25s,background .25s;
-  }
-  .entry-card:nth-child(2){background:var(--accent-soft);border-radius:44px 44px 12px 44px}
-  .entry-card:nth-child(3){background:var(--mist);border-radius:44px 12px 44px 44px}
-  .entry-card:nth-child(4){background:var(--paper-2);border-radius:12px 44px 44px 44px}
-  /* 雲のふくらみ：上辺に小さな丸を重ねる */
-  .entry-card::before{
-    content:"";position:absolute;top:-11px;left:44px;
-    width:34px;height:34px;border-radius:50%;background:inherit;
-  }
-  .entry-card::after{
-    content:"";position:absolute;top:-7px;left:72px;
-    width:22px;height:22px;border-radius:50%;background:inherit;
-  }
-  .entry-card:hover{transform:translateY(-3px)}
-  .entry-card:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
-  .entry-card-icon{
-    width:56px;height:56px;flex:none;border-radius:50%;
-    background:rgba(255,255,255,.75);color:var(--accent-deep);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .entry-card-icon svg{width:34px;height:34px}
-  .entry-card-main{min-width:0}
-  .entry-card-main h3{margin:0;font-size:18px;font-weight:900;letter-spacing:.06em;line-height:1.45}
-  .entry-card-main p{margin:3px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
-  .entry-card-arrow{
-    margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;
-    border:1.5px solid var(--accent-deep);color:var(--accent-deep);
-    display:flex;align-items:center;justify-content:center;font-size:15px;
-    transition:background .2s,color .2s,transform .2s;
-  }
-  .entry-card:hover .entry-card-arrow{background:var(--pastel);color:var(--pastel-ink);transform:translateX(3px)}
   #works-grid{scroll-margin-top:88px}
-  @media (max-width:640px){
-    .entry-cards{gap:22px 12px;margin-bottom:32px}
-    .entry-card{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 18px 18px;min-height:0}
-    .entry-card::before{left:26px;width:28px;height:28px;top:-9px}
-    .entry-card::after{left:48px;width:18px;height:18px;top:-6px}
-    .entry-card-icon{width:46px;height:46px}
-    .entry-card-icon svg{width:28px;height:28px}
-    .entry-card-main h3{font-size:15.5px}
-    .entry-card-main p{font-size:11.5px}
-    .entry-card-arrow{margin-left:0;width:32px;height:32px;font-size:13px}
-  }
 
   /* --- 5. メニュー（白いピル型＋現在位置の印）と固定ボタン --- */
   .site-menu-list li{margin-bottom:10px}
@@ -1057,9 +1001,7 @@
     .floating-contact{right:14px;min-height:46px;padding:10px 17px;font-size:12.5px}
   }
   @media (prefers-reduced-motion:reduce){
-    .entry-card,.entry-card-arrow,
     .floating-contact,.floating-contact i{transition:none;animation:none}
-    .entry-card:hover{transform:none}
   }
 
   /* ===== 12提案 統合版 ===== */
@@ -1443,47 +1385,6 @@
           </div>
           <p class="sec-note">制作ジャンルごとのギャラリーです。作品画像は順次掲載していきます。</p>
         </div>
-
-        <!-- 入口カード：各セクションへの導線（水滴／雲形フレームの2列） -->
-        <nav class="entry-cards reveal" aria-label="作品まわりの入口">
-          <a class="entry-card" href="#works-grid">
-            <span class="entry-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" focusable="false">
-                <circle cx="20" cy="20" r="14" />
-                <circle cx="33" cy="33" r="9" fill="currentColor" stroke="none" opacity=".45" />
-              </svg>
-            </span>
-            <span class="entry-card-main">
-              <h3>イラスト</h3>
-              <p>作品ギャラリーへ</p>
-            </span>
-            <span class="entry-card-arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="entry-card" href="#books">
-            <span class="entry-card-icon" aria-hidden="true"><svg><use href="#icon-goods"/></svg></span>
-            <span class="entry-card-main">
-              <h3>同人誌・グッズ</h3>
-              <p>同人誌の本棚・頒布台帳へ</p>
-            </span>
-            <span class="entry-card-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="entry-card" href="#commission">
-            <span class="entry-card-icon" aria-hidden="true"><svg><use href="#icon-skeb"/></svg></span>
-            <span class="entry-card-main">
-              <h3>ご依頼について</h3>
-              <p>内容と制作の流れを見る</p>
-            </span>
-            <span class="entry-card-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="entry-card" href="#news">
-            <span class="entry-card-icon" aria-hidden="true"><svg><use href="#icon-booth"/></svg></span>
-            <span class="entry-card-main">
-              <h3>お知らせ</h3>
-              <p>イベント・委託販売の情報</p>
-            </span>
-            <span class="entry-card-arrow" aria-hidden="true">→</span>
-          </a>
-        </nav>
 
         <div class="filters reveal" role="group" aria-label="作品を絞り込む">
           <button type="button" class="filter-btn active" data-filter="all">すべて</button>
