@@ -1216,7 +1216,7 @@
      各区画の背景に、水滴のような大小の丸を控えめに散らす。
      点線の円と輪郭だけの円は、円周上の小さな丸（衛星）で回転が
      分かるように、互いに反対向きへとてもゆっくり回る。塗りの丸は
-     小さく漂うだけ。円の線（点線・輪郭・楕円リング）は白で、
+     小さく漂うだけ。円の線（点線・輪郭・同心円リング）は白で、
      塗りの水玉は水色のまま。白地や淡い区画でも白い線が消えないよう、
      線にはごく淡い青の暈し（drop-shadow）を添える。装飾レイヤー
      （.bg-deco）は区画の内側で切り取り、横はみ出しは出さない。 */
@@ -1309,31 +1309,31 @@
   .hero .deco-dot-1{bottom:auto;top:470px}
   /* フッターと別画面（お知らせ詳細・作品一覧）にも同じ装飾を敷く */
   footer,.info-page,.gallery-page{position:relative;z-index:0}
-  /* 空の楕円リング：細い白線の同心楕円が水平に広がる形。
+  /* 空の同心円リング：細い白線の真円が4重に広がる形。
      白地の区画でも消えないよう、白線にごく淡い青の暈しを添える。
      ゆっくり傾きながら少し拡縮する控えめなループ */
-  .bg-deco svg.deco-ellipse{
+  .bg-deco svg.deco-circles{
     position:absolute;display:block;
     width:clamp(420px,58vw,760px);height:auto;
     filter:drop-shadow(0 0 2px var(--deco-ring-shadow));
-    animation:deco-ellipse-sway 28s ease-in-out infinite;
+    animation:deco-circles-sway 28s ease-in-out infinite;
   }
-  .deco-ellipse ellipse{
+  .deco-circles circle{
     stroke:rgba(255,255,255,.95);stroke-width:1.8;
   }
-  @keyframes deco-ellipse-sway{
+  @keyframes deco-circles-sway{
     0%,100%{transform:rotate(-1.6deg) scale(1)}
     50%{transform:rotate(1.6deg) scale(1.055)}
   }
-  .deco-a .deco-ellipse{right:-190px;top:5%}
-  .deco-b .deco-ellipse{left:-190px;top:9%;animation-delay:-9s;animation-direction:reverse}
-  .deco-c .deco-ellipse{right:-150px;bottom:3%;animation-delay:-17s}
+  .deco-a .deco-circles{right:-190px;top:5%}
+  .deco-b .deco-circles{left:-190px;top:9%;animation-delay:-9s;animation-direction:reverse}
+  .deco-c .deco-circles{right:-150px;bottom:3%;animation-delay:-17s}
   /* ヒーローは名前の後ろに大きく広げる */
-  .hero .deco-ellipse{
+  .hero .deco-circles{
     width:clamp(560px,82vw,980px);right:-280px;top:36px;
   }
   @media (prefers-reduced-motion:reduce){
-    .bg-deco i,.bg-deco svg.deco-ellipse{animation:none}
+    .bg-deco i,.bg-deco svg.deco-circles{animation:none}
   }
 </style>
 </head>
@@ -1487,7 +1487,7 @@
 
   <div class="sheet" id="sheet">
   <div class="hero">
-  <div class="bg-deco deco-a" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+  <div class="bg-deco deco-a" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
   <!-- 冒頭は大きな名前から始まり、その下にスライドショー（テープ帯付き）、
        続いて作品、プロフィール、お知らせの順に来る。
        テープ帯はスライドショーの下端の境目に貼り、絵には上端がほんの
@@ -1565,7 +1565,7 @@
 
     <!-- 作品はスライドショーの下、プロフィールより前に置く -->
     <section id="works">
-      <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+      <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
       <div class="wrap">
         <div class="sec-head reveal">
           <div class="sec-title">
@@ -1636,7 +1636,7 @@
 
   <!-- プロフィール：作品のあと、お知らせの前に置く -->
   <section id="about">
-    <div class="bg-deco deco-c" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+    <div class="bg-deco deco-c" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
@@ -1693,7 +1693,7 @@
        data-info と href の名前をそろえて書き換えてください。
        アイコンは icon-booth（ブース）／icon-melon（メロン）／icon-goods（バッグ）から選びます。 -->
   <section id="news">
-    <div class="bg-deco deco-a" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+    <div class="bg-deco deco-a" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
@@ -1739,7 +1739,7 @@
   </section>
 
   <section id="commission">
-    <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+    <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
@@ -1767,7 +1767,7 @@
   </section>
 
   <section id="contact">
-    <div class="bg-deco deco-c" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+    <div class="bg-deco deco-c" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
@@ -1833,7 +1833,7 @@
   </section>
 
   <section id="links">
-    <div class="bg-deco deco-a" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+    <div class="bg-deco deco-a" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-title">
@@ -1931,7 +1931,7 @@
 <!-- お知らせ詳細ページ：ホームのスライドショーとは分離した別画面。
      バナーを押すと該当する .info-detail だけを表示し、「ホームへ戻る」で戻ります。 -->
 <div class="info-page" id="info-page" hidden>
-  <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+  <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
   <div class="wrap">
     <a class="info-back" href="#news" id="info-back">← ホームへ戻る</a>
     <article class="info-detail" data-info="comiket" hidden>
@@ -2084,7 +2084,7 @@
      style="--art-ratio:3/4" のように元の縦横比を指定してください。
      拡大シートにもその画像が表示されます。 -->
 <div class="gallery-page" id="gallery-page" hidden>
-  <div class="bg-deco deco-c" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+  <div class="bg-deco deco-c" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
   <div class="wrap">
     <a class="info-back" href="#works" id="gallery-back">← 作品へ戻る</a>
     <article class="gallery-detail" data-gallery="illustration" data-filter-scope hidden>
@@ -2197,7 +2197,7 @@
 </div>
 
 <footer>
-  <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-ellipse" viewBox="0 0 600 220" fill="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="104"/><ellipse cx="300" cy="110" rx="226" ry="79"/><ellipse cx="300" cy="110" rx="160" ry="55"/><ellipse cx="300" cy="110" rx="96" ry="32"/></svg></div>
+  <div class="bg-deco deco-b" aria-hidden="true"><i class="deco-ring-dashed"></i><i class="deco-ring"></i><i class="deco-fill-lg"></i><i class="deco-fill-sm"></i><i class="deco-dot deco-dot-1"></i><i class="deco-dot deco-dot-2"></i><svg class="deco-circles" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="226"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="96"/></svg></div>
   <div class="wrap">
     <div class="footer-in">
       <div>
