@@ -1211,6 +1211,94 @@
     .works-category:hover .works-category-thumb img,
     .works-category:focus-visible .works-category-thumb img{transform:none}
   }
+
+
+  /* ============================================================
+     【仮】モノクロ（白黒）表示（2026-12-26）
+     ページ全体の色を、白・黒・グレーの階調に置き換えています。
+     レイアウト・文言・動きは変えていません。作品やスライドの
+     画像もフィルターでモノクロ表示にしています（元の画像ファイル
+     自体は変更していません）。
+     元の青系の色指定は上のCSSにそのまま残してあるので、
+     このブロック（ここから下の閉じコメントまで）を削除するだけで
+     変更前の青い配色にすぐ戻ります。
+     ============================================================ */
+  :root{
+    color-scheme:light;
+    --paper:#ffffff;
+    --paper-2:#f0f0f0;
+    --ink:#111111;
+    --ink-2:#3d3d3d;
+    --ink-3:#595959;
+    --line:#d2d2d2;
+    --accent:#6e6e6e;
+    --accent-deep:#1a1a1a;
+    --accent-soft:#e4e4e4;
+    --sky:#bfbfbf;
+    --sky-soft:#f2f2f2;
+    --mist:#d0d0d0;
+    --pastel:#d8d8d8;
+    --pastel-ink:#111111;
+    --on-accent:#111111;
+    --stage-bg:linear-gradient(180deg,#f2f2f2,#d8d8d8);
+    --header-bg:rgba(255,255,255,.88);
+    --menu-bg-1:#f2f2f2;
+    --menu-bg-2:#d8d8d8;
+    --menu-ink:#111111;
+    --menu-sub:#444444;
+    --menu-line:rgba(17,17,17,.22);
+    --menu-hover:#000000;
+    --menu-btn-bg:rgba(255,255,255,.45);
+    --menu-btn-bg-hover:rgba(255,255,255,.72);
+    --menu-btn-border:rgba(17,17,17,.35);
+    --shadow:0 24px 60px -28px rgba(0,0,0,.32);
+    --band-profile:#f5f5f5;
+    --band-news:#ececec;
+    --band-works:#ffffff;
+    --band-commission:#e2e2e2;
+    --band-contact:#fafafa;
+    --band-links:#eeeeee;
+    --adult:#333333;
+    --adult-soft:#e6e6e6;
+    --general:#1a1a1a;
+    --ok:#333333;
+  }
+  /* CSS変数を使わず直接色を指定している箇所の上書き */
+  body.menu-open nav.main a.cta{background:#fff;color:#111}
+  body.menu-open nav.main a.cta:hover{background:var(--sky-soft);color:#111}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(110,110,110,.45)}70%{box-shadow:0 0 0 9px rgba(110,110,110,0)}100%{box-shadow:0 0 0 0 rgba(110,110,110,0)}}
+  .plate-tile:hover .plate-art,.plate-tile:focus-visible .plate-art{box-shadow:0 20px 38px -24px rgba(0,0,0,.45)}
+  .works-category:hover .works-category-thumb,
+  .works-category:focus-visible .works-category-thumb{box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+  .slide-arrow{
+    border-color:rgba(17,17,17,.4);
+    box-shadow:0 6px 18px -8px rgba(0,0,0,.45);
+    color:#111;
+  }
+  .slide-arrow:hover{background:#fff;color:#000}
+  .floating-contact{box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+  .sheet-backdrop{background:rgba(0,0,0,.42)}
+  .bottom-sheet{box-shadow:0 -24px 60px -24px rgba(0,0,0,.45)}
+  .book.adult .book-cover{background:linear-gradient(135deg,#c9c9c9,#7a7a7a)}
+  .blur-cover{background:linear-gradient(135deg,#c9c9c9,#6e6e6e)}
+  .opening-polka.is-blue{background:#9a9a9a}
+  .opening-name{text-shadow:0 0 26px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.9)}
+  .opening-roman{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9)}
+  #age-gate{
+    background:
+      radial-gradient(circle at 12% 18%,rgba(191,191,191,.5) 0 54px,transparent 55px),
+      radial-gradient(circle at 88% 12%,rgba(208,208,208,.65) 0 38px,transparent 39px),
+      radial-gradient(circle at 82% 86%,rgba(191,191,191,.42) 0 66px,transparent 67px),
+      radial-gradient(circle at 8% 82%,rgba(228,228,228,.9) 0 44px,transparent 45px),
+      linear-gradient(180deg,var(--sky-soft),var(--paper) 78%);
+  }
+  /* 作品・スライドの画像はフィルターでモノクロ表示にする */
+  .slide img,
+  .plate-art img,
+  .works-category-thumb img,
+  .sheet-art img{filter:grayscale(1)}
+  .slide::before{filter:blur(42px) grayscale(1) brightness(1.07)}
+  /* 【仮】モノクロ（白黒）表示 ここまで（このブロックを消すと元の青に戻ります） */
 </style>
 </head>
 <body>
