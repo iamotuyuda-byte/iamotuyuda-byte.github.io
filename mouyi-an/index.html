@@ -1216,20 +1216,23 @@
      各区画の背景に、水滴のような大小の丸を控えめに散らす。
      点線の円と輪郭だけの円は、円周上の小さな丸（衛星）で回転が
      分かるように、互いに反対向きへとてもゆっくり回る。塗りの丸は
-     小さく漂うだけ。色は水色テーマのまま薄くし、文字やカードの
-     読みやすさを邪魔しない濃さにする。装飾レイヤー（.bg-deco）は
-     区画の内側で切り取り、横はみ出しは出さない。 */
+     小さく漂うだけ。円の線（点線・輪郭・楕円リング）は白で、
+     塗りの水玉は水色のまま。白地や淡い区画でも白い線が消えないよう、
+     線にはごく淡い青の暈し（drop-shadow）を添える。装飾レイヤー
+     （.bg-deco）は区画の内側で切り取り、横はみ出しは出さない。 */
   :root{
-    --deco-ring:rgba(20,115,173,.22);
-    --deco-ring-soft:rgba(43,155,224,.18);
+    --deco-ring:rgba(255,255,255,.95);
+    --deco-ring-soft:rgba(255,255,255,.88);
+    --deco-ring-shadow:rgba(20,115,173,.38);
     --deco-fill:rgba(43,155,224,.12);
     --deco-fill-soft:rgba(143,212,247,.34);
     --deco-dot:rgba(20,115,173,.42);
   }
   @media (prefers-color-scheme:dark){
     :root{
-      --deco-ring:rgba(20,115,173,.27);
-      --deco-ring-soft:rgba(43,155,224,.23);
+      --deco-ring:rgba(255,255,255,.95);
+      --deco-ring-soft:rgba(255,255,255,.9);
+      --deco-ring-shadow:rgba(20,115,173,.42);
       --deco-fill:rgba(43,155,224,.15);
       --deco-fill-soft:rgba(143,212,247,.42);
       --deco-dot:rgba(20,115,173,.5);
@@ -1243,6 +1246,7 @@
   /* 点線の円：110秒で1回転。衛星の小丸が円周を回る */
   .deco-ring-dashed{
     border:2px dashed var(--deco-ring);
+    filter:drop-shadow(0 0 2px var(--deco-ring-shadow));
     animation:deco-spin 110s linear infinite;
   }
   .deco-ring-dashed::after{
@@ -1253,6 +1257,7 @@
   /* 輪郭だけの円：反対向きに150秒で1回転。衛星は輪郭付きの小丸 */
   .deco-ring{
     border:2px solid var(--deco-ring-soft);
+    filter:drop-shadow(0 0 2px var(--deco-ring-shadow));
     animation:deco-spin-rev 150s linear infinite;
   }
   .deco-ring::after{
@@ -1305,15 +1310,16 @@
   /* フッターと別画面（お知らせ詳細・作品一覧）にも同じ装飾を敷く */
   footer,.info-page,.gallery-page{position:relative;z-index:0}
   /* 空の楕円リング：細い白線の同心楕円が水平に広がる形。
-     白地の区画でも消えないよう、ごく淡い水色寄りの白線にする。
+     白地の区画でも消えないよう、白線にごく淡い青の暈しを添える。
      ゆっくり傾きながら少し拡縮する控えめなループ */
   .bg-deco svg.deco-ellipse{
     position:absolute;display:block;
     width:clamp(420px,58vw,760px);height:auto;
+    filter:drop-shadow(0 0 2px var(--deco-ring-shadow));
     animation:deco-ellipse-sway 28s ease-in-out infinite;
   }
   .deco-ellipse ellipse{
-    stroke:rgba(190,230,252,.9);stroke-width:1.6;
+    stroke:rgba(255,255,255,.95);stroke-width:1.8;
   }
   @keyframes deco-ellipse-sway{
     0%,100%{transform:rotate(-1.6deg) scale(1)}
